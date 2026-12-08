@@ -61,6 +61,14 @@
                 android:text="@string/protect_dns_manual" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDnsCopy"
+                style="@style/Widget.SafeCircle.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/protect_dns_copy" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDnsChange"
                 style="@style/Widget.SafeCircle.Button.Text"
                 android:layout_width="wrap_content"

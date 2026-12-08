@@ -187,6 +187,7 @@
     <string name="protect_dns_open_settings">Open Private DNS settings</string>
     <string name="protect_dns_choose">Resolver</string>
     <string name="protect_dns_change">Change resolver</string>
+    <string name="protect_dns_copy">Copy hostname</string>
     <string name="protect_safesearch_title">SafeSearch and Restricted Mode</string>
     <string name="protect_safesearch_body">The family resolvers enforce SafeSearch for Google, Bing and DuckDuckGo, and Restricted Mode on YouTube — on every browser and app, not just the ones SafeCircle knows about.</string>
     <string name="protect_apps_title">Block apps</string>
@@ -195,6 +196,7 @@
     <string name="protect_apps_none">No app blocks yet.</string>
     <string name="protect_apps_window">%1$s–%2$s</string>
     <string name="protect_apps_always">All day</string>
+    <string name="protect_apps_custom">Custom…</string>
     <string name="protect_domains_title">Block websites</string>
     <string name="protect_domains_desc">Add domains to block. They are blocked in SafeCircle\'s own browser-shield list, and the family resolver blocks known adult domains system-wide.</string>
     <string name="protect_domains_hint">example.com</string>

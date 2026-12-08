@@ -1,5 +1,9 @@
 package com.safecircle.ui
 
+import android.app.TimePickerDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
@@ -76,6 +80,7 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             runCatching { startActivity(dns.manualSettingsIntent()) }
         }
         view.findViewById<Button>(R.id.btnDnsChange).setOnClickListener { chooseResolver() }
+        view.findViewById<Button>(R.id.btnDnsCopy).setOnClickListener { copyResolverHostname() }
         view.findViewById<Button>(R.id.btnAddApp).setOnClickListener { addBlockedApp() }
         view.findViewById<Button>(R.id.btnAddDomain).setOnClickListener { addDomain() }
         view.findViewById<Button>(R.id.btnRouterGuide).setOnClickListener {
@@ -224,6 +229,18 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             .show()
     }
 
+    /**
+     * Copies the active family resolver's hostname so it can be pasted into Android's
+     * Private DNS settings. Copying is never lock-sensitive: the hostname is public
+     * (family.cloudflare-dns.com) and copying alone changes nothing on the phone.
+     */
+    private fun copyResolverHostname() {
+        val resolver = FamilyResolver.fromId(repo.settings.get(SettingsKeys.RESOLVER))
+        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("resolver", resolver.hostname))
+        toast(getString(R.string.copied))
+    }
+
     /** Runs *after* a successful unlock; the write itself is no longer gated, so it cannot re-prompt. */
     private fun applyChosenResolver() {
         val chosen = FamilyResolver.fromId(repo.settings.get(SettingsKeys.RESOLVER))
@@ -278,8 +295,14 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
     /** Opens the app picker, then the hours picker. Both are local queries. */
     private fun addBlockedApp() {
         val pm = requireContext().packageManager
+        // getInstalledApplications returns every package on the device, including system
+        // internals with no launcher icon (Android System, overlay packages, the
+        // navigation bar). Only apps the user can actually open can be meaningfully
+        // blocked — and updated system apps like YouTube stay visible, because they
+        // do have a launcher.
         val installed = pm.getInstalledApplications(0)
             .filter { it.packageName != requireContext().packageName }
+            .filter { pm.getLaunchIntentForPackage(it.packageName) != null }
             .map { pm.getApplicationLabel(it).toString() to it.packageName }
             .sortedBy { it.first.lowercase() }
         val labels = installed.map { it.first }.toTypedArray()
@@ -303,20 +326,33 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             "22:00 – 07:00",
             "00:00 – 06:00",
             "20:00 – 06:00",
+            getString(R.string.protect_apps_custom),
         )
         AlertDialog.Builder(requireContext())
             .setTitle(label)
             .setItems(options) { _, which ->
-                val window = when (which) {
-                    0 -> 0 to 1439
-                    1 -> 23 * 60 to 6 * 60
-                    2 -> 22 * 60 to 7 * 60
-                    3 -> 0 to 6 * 60
-                    else -> 20 * 60 to 6 * 60
+                when (which) {
+                    0 -> onPicked(0, 1439)
+                    1 -> onPicked(23 * 60, 6 * 60)
+                    2 -> onPicked(22 * 60, 7 * 60)
+                    3 -> onPicked(0, 6 * 60)
+                    4 -> onPicked(20 * 60, 6 * 60)
+                    else -> askCustomWindow(label, onPicked)
                 }
-                onPicked(window.first, window.second)
             }
             .show()
+    }
+
+    /**
+     * Custom block window: two 24-hour time pickers, start first then end.
+     * Cancelling either picker picks nothing. Windows may wrap midnight, like the presets.
+     */
+    private fun askCustomWindow(label: String, onPicked: (Int, Int) -> Unit) {
+        TimePickerDialog(requireContext(), { _, startHour, startMinute ->
+            TimePickerDialog(requireContext(), { _, endHour, endMinute ->
+                onPicked(startHour * 60 + startMinute, endHour * 60 + endMinute)
+            }, 6, 0, true).apply { setTitle(label); show() }
+        }, 23, 0, true).apply { setTitle(label); show() }
     }
 
     private fun windowText(app: BlockedApp): String =

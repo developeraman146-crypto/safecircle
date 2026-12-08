@@ -182,6 +182,7 @@
     <string name="protect_dns_open_settings">প্রাইভেট DNS সেটিংস খুলুন</string>
     <string name="protect_dns_choose">রিজলভার</string>
     <string name="protect_dns_change">রিজলভার বদলান</string>
+    <string name="protect_dns_copy">হোস্টনেম কপি করুন</string>
     <string name="protect_safesearch_title">SafeSearch আর রেস্ট্রিক্টেড মোড</string>
     <string name="protect_safesearch_body">ফ্যামিলি রিজলভারগুলো গুগল, বিং আর ডাকডাকগোর জন্য SafeSearch, আর ইউটিউবে রেস্ট্রিক্টেড মোড চালু রাখে — সব ব্রাউজার আর অ্যাপে।</string>
     <string name="protect_apps_title">অ্যাপ ব্লক করুন</string>
@@ -190,6 +191,7 @@
     <string name="protect_apps_none">এখনো কোনো অ্যাপ ব্লক নেই।</string>
     <string name="protect_apps_window">%1$s–%2$s</string>
     <string name="protect_apps_always">সারাদিন</string>
+    <string name="protect_apps_custom">নিজের সময়…</string>
     <string name="protect_domains_title">ওয়েবসাইট ব্লক করুন</string>
     <string name="protect_domains_desc">ব্লক করার ডোমেইন যোগ করুন। ফ্যামিলি রিজলভার পরিচিত প্রাপ্তবয়স্ক ডোমেইন পুরো ফোনে ব্লক করে।</string>
     <string name="protect_domains_hint">example.com</string>
