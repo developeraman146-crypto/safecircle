@@ -81,6 +81,17 @@ jobs:
         run: |
           set -euo pipefail
           # Failing unit tests leave XML behind; the console log is often not retrievable.
+          # Emit them as ::error:: so they show up in the Checks tab, not only the summary.
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            [ -e "$f" ] || continue
+            python3 - "$f" <<'PYEOF' || true
+          import sys, xml.etree.ElementTree as ET
+          for tc in ET.parse(sys.argv[1]).getroot().iter("testcase"):
+              for fail in list(tc.findall("failure")) + list(tc.findall("error")):
+                  msg = (fail.get("message") or "").replace("\n", " ")
+                  print(f"::error::{tc.get('classname')}.{tc.get('name')} :: {msg[:300]}")
+          PYEOF
+          done
           if compgen -G "app/build/test-results/testDebugUnitTest/*.xml" > /dev/null; then
             echo "### Failing tests" >> "$GITHUB_STEP_SUMMARY"
             python3 - <<'PYEOF' >> "$GITHUB_STEP_SUMMARY" || true
