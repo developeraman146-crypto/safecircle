@@ -317,7 +317,7 @@
     <string name="app_widget_tap">খুলতে ট্যাপ করুন</string>
     <string name="cd_shield">ঢাল আইকন</string>
     <string name="cd_qr">QR কোড</string>
-    <string name="buddy_call">কল / মেসেজ</string>
+    <string name="buddy_call_choice">কল / মেসেজ</string>
     <string name="buddy_call_no_number">এখনো বন্ধুর নম্বর সংরক্ষিত নেই। একটা মেসেজ খুলে এক লাইন লিখতে পারেন — কিছু বোঝাতে হবে না।</string>
     <string name="buddy_call_save_number">নম্বর সংরক্ষণ</string>
     <string name="buddy_call_default_message">এই — একটু কঠিন সময় যাচ্ছে। এক মিনিট কথা বলা যাবে?</string>

@@ -34,7 +34,7 @@ object BuddyDialogs {
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.home_call_buddy)
             .setMessage(R.string.buddy_call_no_number)
-            .setPositiveButton(R.string.buddy_call) { _, _ ->
+            .setPositiveButton(R.string.buddy_call_choice) { _, _ ->
                 val sms = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:"))
                     .putExtra("sms_body", context.getString(R.string.buddy_call_default_message))
                 start(context, sms)

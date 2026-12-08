@@ -322,7 +322,7 @@
     <string name="app_widget_tap">Tap to open</string>
     <string name="cd_shield">Shield icon</string>
     <string name="cd_qr">QR code</string>
-    <string name="buddy_call">Call / message</string>
+    <string name="buddy_call_choice">Call / message</string>
     <string name="buddy_call_no_number">No buddy number saved yet. You can open a message and write one line — no explanation needed.</string>
     <string name="buddy_call_save_number">Save a number</string>
     <string name="buddy_call_default_message">Hey — having a hard moment. Can you talk for a minute?</string>
