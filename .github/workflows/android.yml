@@ -82,11 +82,23 @@ jobs:
           set -euo pipefail
           echo "### Build errors" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -E "^e: |error:|What went wrong|^\* What went wrong|Could not resolve|Unresolved reference|Execution failed" /tmp/gradle-test.log \
-            | head -n 40 >> "$GITHUB_STEP_SUMMARY" || true
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -E "^e: |error:|What went wrong|Could not resolve|Unresolved reference" /tmp/gradle-test.log \
-            | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done || true
+          # The interesting lines follow "What went wrong:"; take a window around it.
+          {
+            echo '```'
+            grep -n "What went wrong" /tmp/gradle-test.log | head -n1 | cut -d: -f1 | while read ln; do
+              start=$(( ln ))
+              end=$(( ln + 25 ))
+              sed -n "${start},${end}p" /tmp/gradle-test.log
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+
+          grep -E "What went wrong|Caused by|^e: file|Unresolved reference|Could not resolve|Could not find|Execution failed for task|> A failure occurred|compile.*Kotlin" /tmp/gradle-test.log \
+            | head -n 30 | while IFS= read -r line; do echo "::error::$line"; done || true
+          # Last resort: the tail of the log, where Gradle prints the actual cause.
+          tail -n 40 /tmp/gradle-test.log | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error::TAIL $line"
+          done || true
 
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
