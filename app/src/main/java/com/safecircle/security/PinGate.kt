@@ -53,11 +53,19 @@ class PinGate(
         const val BASE_COOLDOWN_SECONDS = 30L
         const val MAX_COOLDOWN_SECONDS = 60L * 60L // 1 hour cap
 
-        // Sensitive actions that must never run without a fresh buddy unlock.
+        /**
+         * Sensitive actions that must never run without a fresh buddy unlock.
+         *
+         * An unlock is *per action*: granting `guardian.stop` does NOT let `dns.disable`
+         * through, and an unlock is *single use* — it is consumed by the action it was
+         * granted for. This is stricter than a plain TTL, and deliberately so: one PIN entry
+         * must not become a three-minute skeleton key over every lock in the app.
+         */
         val PROTECTED_ACTIONS = setOf(
             "dns.change",
             "dns.disable",
             "guardian.stop",
+            "guardian.start",          // turning protection back on is safe, but recorded
             "deviceadmin.deactivate",
             "uninstall",
             "pin.change",
@@ -70,6 +78,8 @@ class PinGate(
         )
     }
 
+    /** When set, an unlock is valid *only* for this action and is consumed by it. */
+    private var unlockedAction: String? = null
     private var unlockedAtMillis: Long? = null
     private var failures = 0
     private var lastFailureAtMillis: Long = 0L
@@ -78,11 +88,24 @@ class PinGate(
     /** True when the buddy PIN has been set for the active circle. */
     fun isPinSet(): Boolean = store.hasPin()
 
-    /** True when there is currently a valid (non-expired) buddy unlock in this process. */
-    fun isUnlocked(): Boolean {
+    /**
+     * True when there is currently a valid (non-expired) buddy unlock.
+     *
+     * Callers that are about to perform a specific action must use
+     * [isUnlockedFor] instead — a bare [isUnlocked] check would accept an unlock granted
+     * for a *different* action.
+     */
+    fun isUnlocked(): Boolean = isUnlockedFor(unlockedAction)
+
+    /** True when the current unlock was granted for [action] and has not expired or been used. */
+    fun isUnlockedFor(action: String?): Boolean {
         val at = unlockedAtMillis ?: return false
+        if (unlockedAction != action) return false
         return (clock.nowMillis() - at) < UNLOCK_TTL_SECONDS * 1000
     }
+
+    /** The action this unlock was granted for, or null when locked. For UI copy only. */
+    fun unlockedActionName(): String? = if (isUnlocked()) unlockedAction else null
 
     /** Remaining cooldown in seconds; 0 when the user may try a PIN now. */
     fun cooldownRemainingSeconds(): Int {
@@ -95,7 +118,12 @@ class PinGate(
      * On failure returns [GateResult.Denied] with the reason and, when relevant, the
      * remaining cooldown. Uses the persisted rate-limiter so a force-stop does not reset it.
      */
-    fun unlock(pin: String): GateResult {
+    fun unlock(pin: String, forAction: String? = null): GateResult {
+        if (forAction != null) {
+            require(forAction in PROTECTED_ACTIONS) {
+                "Unknown protected action '$forAction' — declare it in PROTECTED_ACTIONS first."
+            }
+        }
         if (!store.hasPin()) return GateResult.Denied(GateResult.Reason.NO_PIN_SET)
         if (!PinGate.isValidPinFormat(pin)) return GateResult.Denied(GateResult.Reason.WRONG_PIN)
 
@@ -105,6 +133,7 @@ class PinGate(
         val ok = store.verifyPin(pin)
         val now = clock.nowMillis()
         if (ok) {
+            unlockedAction = forAction
             unlockedAtMillis = now
             failures = 0
             lastFailureAtMillis = 0
@@ -132,13 +161,18 @@ class PinGate(
      */
     fun <T> withBuddyUnlock(action: String, block: () -> T): T? {
         require(action in PROTECTED_ACTIONS) { "Unknown protected action '$action' — declare it in PROTECTED_ACTIONS first." }
-        if (!isUnlocked()) return null
+        if (!isUnlockedFor(action)) return null
+        // Single use: consume before running, so a crash inside the action cannot leave a
+        // reusable unlock behind, and an action cannot re-enter itself.
+        unlockedAtMillis = null
+        unlockedAction = null
         return block()
     }
 
     /** Explicitly forgets the unlock (called by the lock screen after an action completes, and on pause). */
     fun relock() {
         unlockedAtMillis = null
+        unlockedAction = null
     }
 
     /** Restores the persisted rate limiter at app start. */

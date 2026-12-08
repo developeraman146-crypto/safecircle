@@ -97,7 +97,8 @@ class PinGateTest {
     fun `protected actions require a fresh unlock`() {
         val g = gate(FakeStore().apply { pin = "4821" })
         assertNull("must refuse before unlock", g.withBuddyUnlock("dns.change") { "done" })
-        g.unlock("4821")
+        // An unlock is granted *for an action*; a bare unlock authorises nothing.
+        g.unlock("4821", "dns.change")
         assertEquals("done", g.withBuddyUnlock("dns.change") { "done" })
         g.relock()
         assertNull("must refuse after relock", g.withBuddyUnlock("dns.change") { "done" })
@@ -106,7 +107,7 @@ class PinGateTest {
     @Test(expected = IllegalArgumentException::class)
     fun `undeclared actions are a programming error`() {
         val g = gate(FakeStore().apply { pin = "4821" })
-        g.unlock("4821")
+        g.unlock("4821", "dns.change")
         g.withBuddyUnlock("something.new.and.dangerous") { Unit }
     }
 

@@ -22,13 +22,14 @@ package com.safecircle.core
  *   blocked_app / blocked_domain — the user's own rules
  *   coach_event  — the on-device coach's learning ledger
  *   nudge        — smart-nudge bookkeeping
+ *   received_streak — a buddy's streak, as shared by QR and nothing else (one integer + day)
  *
  * What is NOT stored anywhere:
  *   browsing history, visited URLs, page content, contacts, location, IMEI, advertising id.
  */
 object DbContract {
     const val DB_NAME = "safecircle.db"
-    const val DB_VERSION = 1
+    const val DB_VERSION = 2
 
     const val T_FEELING = "feeling"
     const val T_EXERCISE = "exercise"
@@ -42,4 +43,5 @@ object DbContract {
     const val T_BLOCKED_DOMAIN = "blocked_domain"
     const val T_COACH_EVENT = "coach_event"
     const val T_NUDGE = "nudge"
+    const val T_RECEIVED_STREAK = "received_streak"
 }

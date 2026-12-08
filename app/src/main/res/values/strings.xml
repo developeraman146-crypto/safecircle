@@ -330,4 +330,22 @@
     <string name="buddy_number_body">Stored on this phone only. SafeCircle never reads your contacts and never sends anything on its own.</string>
     <string name="buddy_number_hint">+8801…</string>
     <string name="more_import_done">Imported %1$d domains from “%2$s”.</string>
+    <string name="app_blocked_title_generic">Resting for now</string>
+    <string name="app_blocked_title">%1$s is resting for now</string>
+    <string name="app_blocked_generic_app">This app</string>
+    <string name="app_blocked_body">You set a quiet window for this app. It will be back later — nothing is broken, and nothing is being watched.</string>
+    <string name="app_blocked_plan">Your step instead: %1$s</string>
+    <string name="app_blocked_open_plan">Take me to my plan</string>
+    <string name="web_blocked_title">This site is on your block list</string>
+    <string name="streak_share_title">Share my streak</string>
+    <string name="streak_share_explain">This QR contains one number: your current streak. Nothing else — no feelings, no sites, no notes. Show it to your buddy, or send it in your group chat.</string>
+    <string name="streak_share_off">Streak sharing is off. Turn it on first, or this code would be a lie.</string>
+    <string name="streak_share_btn">Share my streak (QR)</string>
+    <string name="streak_receive_btn">Scan a buddy's streak</string>
+    <string name="streak_received">Saved: %1$d-day streak from your buddy.</string>
+    <string name="streak_received_stale">That share is old. Ask your buddy for a fresh one — streaks change.</string>
+    <string name="streak_received_wrong_circle">That streak is from a different circle.</string>
+    <string name="streak_received_not_a_streak">That code is not a streak share.</string>
+    <string name="streak_received_unknown_buddy">That member is not in this circle.</string>
+    <string name="streak_shared_day">Shared %1$s</string>
 </resources>

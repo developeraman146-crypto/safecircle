@@ -6,8 +6,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.safecircle.R
 import com.safecircle.core.GateResult
-import com.safecircle.core.SystemClock
-import com.safecircle.security.BuddyPinStore
+import com.safecircle.security.PinGateProvider
 import com.safecircle.security.PinGate
 
 /**
@@ -21,19 +20,26 @@ import com.safecircle.security.PinGate
  *   * counts failures only on completed 4+ digit entries
  *   * shares one persisted rate limiter with [PinGate], so force-stopping the app to
  *     get extra attempts does not work
- *   * returns RESULT_OK with the action name, and the caller must re-check
- *     [PinGate.isUnlocked] before acting — the result alone is never trusted
+ *   * binds the unlock to the action it was launched for, single use, and the caller must
+ *     re-check [PinGate.isUnlockedFor] before acting — the result alone is never trusted
  */
 class LockActivity : AppCompatActivity() {
 
     private lateinit var gate: PinGate
     private val entry = StringBuilder()
+    private var action: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lock)
 
-        gate = PinGate(BuddyPinStore(this), SystemClock).also { it.restoreRateLimit() }
+        // One gate for the whole process: the screen that asked for this lock must see
+        // the unlock the moment it succeeds (see PinGateProvider).
+        gate = PinGateProvider.get(this)
+
+        // The action is bound at unlock time: a PIN entry for "stop guardian" cannot be
+        // reused to disable DNS. See PinGate.PROTECTED_ACTIONS.
+        action = intent.getStringExtra(EXTRA_ACTION)
 
         val pinDisplay = findViewById<TextView>(R.id.tvPinDisplay)
         val error = findViewById<TextView>(R.id.tvError)
@@ -59,7 +65,7 @@ class LockActivity : AppCompatActivity() {
                 error.setText(R.string.onb_pin_too_short)
                 return@setOnClickListener
             }
-            when (val result = gate.unlock(pin)) {
+            when (val result = gate.unlock(pin, action)) {
                 GateResult.Unlocked -> {
                     setResult(RESULT_OK, intent)
                     finish()

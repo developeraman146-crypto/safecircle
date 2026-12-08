@@ -99,6 +99,23 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_s"
                 android:text="@string/buddy_scan_code" />
+
+            <!-- Streak handoff: the only thing that crosses between two phones. -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShareStreak"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/streak_share_btn" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReceiveStreak"
+                style="@style/Widget.SafeCircle.Button.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/streak_receive_btn" />
         </LinearLayout>
 
         <!-- Encouragement -->

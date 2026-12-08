@@ -69,9 +69,21 @@ class DnsEnforcer(
      * even then it is deliberately awkward: see [PinGate.PROTECTED_ACTIONS].
      */
     fun disableProtection(): ApplyResult {
-        val unlocked = gate.withBuddyUnlock("dns.change") { true } ?: return ApplyResult.BuddyPinRequired
-        if (!unlocked) return ApplyResult.BuddyPinRequired
+        // Bound to its own action: an unlock granted for "dns.change" must not disable DNS.
+        gate.withBuddyUnlock("dns.disable") { Unit } ?: return ApplyResult.BuddyPinRequired
         return writeMode(MODE_OFF, null)
+    }
+
+    /**
+     * Applies a *different* resolver — a lock-sensitive relock because it can quietly point
+     * the phone at an unfiltered resolver. [applyProtection] is the safe "turn it on" path;
+     * this is the "change it once it is already protecting" path.
+     */
+    fun changeProtection(resolver: FamilyResolver): ApplyResult {
+        if (!FamilyResolver.ALLOWED_HOSTNAMES.contains(resolver.hostname)) return ApplyResult.Rejected
+        if (DnsPolicy.isCompliant(read(), resolver)) return ApplyResult.AlreadyApplied
+        gate.withBuddyUnlock("dns.change") { Unit } ?: return ApplyResult.BuddyPinRequired
+        return writeHostname(resolver.hostname)
     }
 
     /** Writes a Private DNS hostname. PRIVATE on purpose — only [applyProtection] may reach it. */

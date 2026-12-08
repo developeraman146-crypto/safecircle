@@ -1,0 +1,16 @@
+# Dependency updates are welcome but never auto-merged: a version bump changes the shipped
+# bytecode, and the reviewer must confirm the privacy surface did not grow.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    labels: ["dependencies"]

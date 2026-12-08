@@ -14,23 +14,21 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.core.app.NotificationManagerCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.safecircle.R
 import com.safecircle.core.Dates
 import com.safecircle.core.GateResult
 import com.safecircle.core.SettingsKeys
-import com.safecircle.core.SystemClock
 import com.safecircle.data.BlockedApp
 import com.safecircle.data.CircleRepository
-import com.safecircle.security.BuddyPinStore
 import com.safecircle.security.BypassGuard
 import com.safecircle.security.DnsEnforcer
 import com.safecircle.security.DnsPolicy
 import com.safecircle.security.FamilyResolver
 import com.safecircle.security.GuardianService
 import com.safecircle.security.PinGate
+import com.safecircle.security.PinGateProvider
 import com.safecircle.security.ShieldAccessibilityService
 
 /**
@@ -48,18 +46,28 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
     private lateinit var bypass: BypassGuard
 
     private val lockLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == android.app.Activity.RESULT_OK) pendingLockedAction?.invoke()
+        val action = pendingLockedAction
+        val pending = pendingLockedBlock
         pendingLockedAction = null
+        pendingLockedBlock = null
+        // Belt and braces: RESULT_OK is a UI signal, never an authorisation. The gate must
+        // still hold an unlock bound to *this* action, and the action itself consumes it.
+        if (result.resultCode == android.app.Activity.RESULT_OK && action != null && pending != null) {
+            if (gate.isUnlockedFor(action)) {
+                gate.withBuddyUnlock(action) { pending() }
+            }
+        }
         reload()
     }
-    private var pendingLockedAction: (() -> Unit)? = null
+    private var pendingLockedAction: String? = null
+    private var pendingLockedBlock: (() -> Unit)? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_protect, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         repo = CircleRepository(requireContext())
-        gate = PinGate(BuddyPinStore(requireContext()), SystemClock).also { it.restoreRateLimit() }
+        gate = PinGateProvider.get(requireContext())
         dns = DnsEnforcer(requireContext(), gate)
         bypass = BypassGuard(requireContext())
 
@@ -80,6 +88,7 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             if (!checked) {
                 withBuddyUnlock("rule.disable.reels") { ShieldAccessibilityService.setEnabled(requireContext(), false) }
             } else {
+                // Turning protection ON never needs a PIN: only making the phone less safe does.
                 ShieldAccessibilityService.setEnabled(requireContext(), true)
                 openAccessibilitySettingsWithDisclosure()
             }
@@ -175,22 +184,27 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             getString(if (running) R.string.protect_guardian_stop else R.string.protect_guardian_start)
     }
 
+    /**
+     * One-tap repair of the DNS setting. This only ever turns protection *on* or points it at
+     * the same family resolver, so it is never lock-sensitive and never asks for a PIN.
+     */
     private fun applyDns() {
         val resolver = FamilyResolver.fromId(repo.settings.get(SettingsKeys.RESOLVER))
         when (dns.applyProtection(resolver)) {
-            DnsEnforcer.ApplyResult.Applied, DnsEnforcer.ApplyResult.AlreadyApplied -> {
-                Toast.makeText(requireContext(), R.string.saved, Toast.LENGTH_SHORT).show()
-            }
-            DnsEnforcer.ApplyResult.ManualRequired -> {
-                Toast.makeText(requireContext(), R.string.protect_dns_manual, Toast.LENGTH_LONG).show()
-                runCatching { startActivity(dns.manualSettingsIntent()) }
-            }
-            DnsEnforcer.ApplyResult.BuddyPinRequired -> withBuddyUnlock("dns.change") { applyDns() }
-            DnsEnforcer.ApplyResult.Rejected -> Toast.makeText(requireContext(), R.string.error_generic, Toast.LENGTH_SHORT).show()
+            DnsEnforcer.ApplyResult.Applied, DnsEnforcer.ApplyResult.AlreadyApplied -> showSaved()
+            DnsEnforcer.ApplyResult.ManualRequired -> openDnsManualGuide()
+            DnsEnforcer.ApplyResult.BuddyPinRequired -> Unit // unreachable: applyProtection never gates
+            DnsEnforcer.ApplyResult.Rejected -> toast(getString(R.string.error_generic))
         }
         reload()
     }
 
+    /**
+     * Choosing a *different* resolver is lock-sensitive once protection is active: it is how
+     * someone would quietly move the phone onto an unfiltered resolver while telling the buddy
+     * the lock is on. So the choice is stored, then applied through [DnsEnforcer.changeProtection],
+     * which asks for the buddy PIN.
+     */
     private fun chooseResolver() {
         val options = FamilyResolver.entries.map { it.labelEn }.toTypedArray()
         AlertDialog.Builder(requireContext())
@@ -198,14 +212,34 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             .setItems(options) { _, which ->
                 val chosen = FamilyResolver.entries[which]
                 repo.settings.put(SettingsKeys.RESOLVER, chosen.id)
-                when (dns.applyProtection(chosen)) {
-                    DnsEnforcer.ApplyResult.ManualRequired ->
-                        runCatching { startActivity(dns.manualSettingsIntent()) }
-                    else -> Unit
+                when (dns.changeProtection(chosen)) {
+                    DnsEnforcer.ApplyResult.Applied, DnsEnforcer.ApplyResult.AlreadyApplied -> showSaved()
+                    DnsEnforcer.ApplyResult.ManualRequired -> openDnsManualGuide()
+                    DnsEnforcer.ApplyResult.BuddyPinRequired ->
+                        withBuddyUnlock("dns.change") { applyChosenResolver() }
+                    DnsEnforcer.ApplyResult.Rejected -> toast(getString(R.string.error_generic))
                 }
                 reload()
             }
             .show()
+    }
+
+    /** Runs *after* a successful unlock; the write itself is no longer gated, so it cannot re-prompt. */
+    private fun applyChosenResolver() {
+        val chosen = FamilyResolver.fromId(repo.settings.get(SettingsKeys.RESOLVER))
+        when (dns.applyProtection(chosen)) {
+            DnsEnforcer.ApplyResult.Applied, DnsEnforcer.ApplyResult.AlreadyApplied -> showSaved()
+            DnsEnforcer.ApplyResult.ManualRequired -> openDnsManualGuide()
+            else -> Unit
+        }
+        reload()
+    }
+
+    private fun showSaved() = toast(getString(R.string.saved))
+
+    private fun openDnsManualGuide() {
+        toast(getString(R.string.protect_dns_manual))
+        runCatching { startActivity(dns.manualSettingsIntent()) }
     }
 
     private fun addDomain() {
@@ -306,11 +340,11 @@ class ProtectFragment : Fragment(R.layout.fragment_protect) {
             toast(getString(R.string.lock_no_pin))
             return
         }
-        if (gate.isUnlocked()) {
-            block()
-            return
-        }
-        pendingLockedAction = block
+        // An unlock is per-action and single use. Reuse within the TTL is not allowed.
+        if (gate.withBuddyUnlock(action) { block() } != null) return
+
+        pendingLockedAction = action
+        pendingLockedBlock = block
         val i = Intent(requireContext(), LockActivity::class.java).putExtra(LockActivity.EXTRA_ACTION, action)
         lockLauncher.launch(i)
     }

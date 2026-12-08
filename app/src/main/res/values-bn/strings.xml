@@ -325,4 +325,22 @@
     <string name="buddy_number_body">শুধু এই ফোনে সংরক্ষিত থাকে। SafeCircle আপনার কনট্যাক্ট পড়ে না, নিজে থেকে কিছু পাঠায়ও না।</string>
     <string name="buddy_number_hint">+৮৮০১…</string>
     <string name="more_import_done">“%2$s” থেকে %1$dটি ডোমেইন আমদানি হয়েছে।</string>
+    <string name="app_blocked_title_generic">এখন একটু বিশ্রামে</string>
+    <string name="app_blocked_title">%1$s এখন একটু বিশ্রামে</string>
+    <string name="app_blocked_generic_app">এই অ্যাপ</string>
+    <string name="app_blocked_body">এই অ্যাপের জন্য আপনি একটা শান্ত সময় ঠিক করেছিলেন। পরে আবার খুলবে — কিছু নষ্ট হয়নি, আর কিছুই নজরে রাখা হচ্ছে না।</string>
+    <string name="app_blocked_plan">তার বদলে আপনার ধাপ: %1$s</string>
+    <string name="app_blocked_open_plan">আমার পরিকল্পনায় নিয়ে চলুন</string>
+    <string name="web_blocked_title">এই সাইটটা আপনার ব্লক তালিকায় আছে</string>
+    <string name="streak_share_title">আমার স্ট্রিক শেয়ার করুন</string>
+    <string name="streak_share_explain">এই QR-এ শুধু একটা সংখ্যা আছে: আপনার এখনকার স্ট্রিক। আর কিছু না — কোনো অনুভূতি না, কোনো সাইট না, কোনো নোট না। বন্ধুকে দেখান, বা গ্রুপ চ্যাটে পাঠান।</string>
+    <string name="streak_share_off">স্ট্রিক শেয়ারিং বন্ধ আছে। আগে চালু করুন, নাহলে এই কোডটা মিথ্যা হবে।</string>
+    <string name="streak_share_btn">আমার স্ট্রিক শেয়ার করুন (QR)</string>
+    <string name="streak_receive_btn">বন্ধুর স্ট্রিক স্ক্যান করুন</string>
+    <string name="streak_received">সেভ হয়েছে: বন্ধুর %1$d দিনের স্ট্রিক।</string>
+    <string name="streak_received_stale">এই শেয়ারটা পুরনো। বন্ধুর কাছে নতুন একটা চান — স্ট্রিক বদলে যায়।</string>
+    <string name="streak_received_wrong_circle">এই স্ট্রিকটা অন্য সার্কেলের।</string>
+    <string name="streak_received_not_a_streak">এই কোডটা স্ট্রিক শেয়ার নয়।</string>
+    <string name="streak_received_unknown_buddy">এই সদস্য এই সার্কেলে নেই।</string>
+    <string name="streak_shared_day">শেয়ার করা হয়েছে %1$s</string>
 </resources>

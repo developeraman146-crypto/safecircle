@@ -54,8 +54,9 @@ class GuardianService : Service() {
     override fun onCreate() {
         super.onCreate()
         GuardianNotifier.ensureChannels(this)
-        dns = DnsEnforcer(this, PinGate(BuddyPinStore(this), com.safecircle.core.SystemClock).also { it.restoreRateLimit() })
-        gate = PinGate(BuddyPinStore(this), com.safecircle.core.SystemClock).also { it.restoreRateLimit() }
+        // One process-wide gate; see PinGateProvider.
+        gate = PinGateProvider.get(this)
+        dns = DnsEnforcer(this, gate)
         repo = CircleRepository(this)
         nudges = SmartNudges(this)
         bypass = BypassGuard(this)
@@ -109,11 +110,19 @@ class GuardianService : Service() {
                 )
         }
 
+        // App blocker: if a blocked app was opened inside its quiet window, show the calm pause.
+        // Debounced inside AppBlockGuard; never fires while SafeCircle itself is on screen.
+        val appBlock = AppBlockGuard(this)
+        if (!appBlock.isSelfInForeground()) {
+            appBlock.evaluate()?.let { hit -> appBlock.showBlockedScreen(hit) }
+        }
+
         // Smart nudges (on-device). Both are rate-limited inside SmartNudges.
         nudges.evaluate(
             usage = usageSnapshot(),
             plan = repo.plan.get().takeIf { it.whenThen.isNotBlank() } ?: Plan(),
-            allowNudge = true,
+            // The More tab switch is authoritative; a nudge the user turned off must not appear.
+            allowNudge = repo.settings.getBoolean(SettingsKeys.SMART_NUDGES, true),
         )
 
         // Keep a compact, local log of protection state changes (no content, just events).

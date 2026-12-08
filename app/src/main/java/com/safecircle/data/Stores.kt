@@ -227,6 +227,9 @@ class CircleStore(context: Context, private val helper: DbOpenHelper = DbOpenHel
      * Buddies in a circle, each with ONLY their shared streak. This is the lookup the
      * buddy screen uses, and it is structurally incapable of returning private data —
      * [BuddyLink] has no such field.
+     *
+     * A remote buddy's number comes from the explicit QR handoff ([ReceivedStreakStore]);
+     * there is no network code that could fetch anything else.
      */
     fun buddies(circleId: String): List<BuddyLink> = helper.ro { db ->
         val self = selfMemberId()
@@ -237,8 +240,24 @@ class CircleStore(context: Context, private val helper: DbOpenHelper = DbOpenHel
             arrayOf(circleId, self ?: ""),
         ).use { c ->
             buildList {
-                while (c.moveToNext()) add(BuddyLink(c.getString(0), c.getString(1), c.getInt(2)))
+                while (c.moveToNext()) {
+                    val id = c.getString(0)
+                    val local = c.getInt(2)
+                    // Prefer a fresh QR share from the buddy's own phone over a local default of 0.
+                    val shared = receivedStreak(id)?.takeIf { com.safecircle.circle.StreakShare.isRecent(it.sharedDay) }
+                    add(BuddyLink(id, c.getString(1), shared?.streak ?: local))
+                }
             }
+        }
+    }
+
+    /** The most recent QR-shared streak for a buddy, if one is still fresh. */
+    fun receivedStreak(memberId: String): ReceivedStreakStore.SharedStreak? = helper.ro { db ->
+        db.rawQuery(
+            "SELECT streak, shared_day, received_at FROM ${DbContract.T_RECEIVED_STREAK} WHERE member_id = ?",
+            arrayOf(memberId),
+        ).use { c ->
+            if (c.moveToFirst()) ReceivedStreakStore.SharedStreak(c.getInt(0), c.getString(1), c.getLong(2)) else null
         }
     }
 
@@ -355,6 +374,43 @@ class EncouragementStore(context: Context, private val helper: DbOpenHelper = Db
 data class Encouragement(val id: Long, val fromMember: String, val text: String, val at: Long, val seen: Boolean)
 
 /** Small helper so QR payloads can be integrity-checked without a network trust anchor. */
+/**
+ * Buddies' streaks as shared by QR handoff from their own phones.
+ *
+ * PRIVACY-CRITICAL, by shape: the only values this store can write are a member id, a circle
+ * id, an integer, and a day. There is no method here that accepts free text, so no future
+ * caller can accidentally send a note or a site through the share path.
+ */
+class ReceivedStreakStore(context: Context, private val helper: DbOpenHelper = DbOpenHelper(context)) {
+
+    fun put(memberId: String, circleId: String, streak: Int, sharedDay: String, now: Long) {
+        if (streak < 0) return
+        helper.rw { db ->
+            db.execSQL(
+                "INSERT INTO ${DbContract.T_RECEIVED_STREAK}(member_id, circle_id, streak, shared_day, received_at) " +
+                    "VALUES(?,?,?,?,?) ON CONFLICT(member_id) DO UPDATE SET circle_id = excluded.circle_id, " +
+                    "streak = excluded.streak, shared_day = excluded.shared_day, received_at = excluded.received_at",
+                arrayOf(memberId, circleId, streak, sharedDay, now),
+            )
+        }
+    }
+
+    fun get(memberId: String): SharedStreak? = helper.ro { db ->
+        db.rawQuery(
+            "SELECT streak, shared_day, received_at FROM ${DbContract.T_RECEIVED_STREAK} WHERE member_id = ?",
+            arrayOf(memberId),
+        ).use { c ->
+            if (c.moveToFirst()) SharedStreak(c.getInt(0), c.getString(1), c.getLong(2)) else null
+        }
+    }
+
+    fun clear(memberId: String) {
+        helper.rw { db -> db.delete(DbContract.T_RECEIVED_STREAK, "member_id = ?", arrayOf(memberId)) }
+    }
+
+    data class SharedStreak(val streak: Int, val sharedDay: String, val receivedAt: Long)
+}
+
 object PayloadCheck {
     /** Short non-cryptographic check string carried in pairing QRs to catch typos/partial scans. */
     fun of(vararg parts: String): String {
@@ -376,6 +432,7 @@ class CircleRepository(
     val exercises: ExerciseStore = ExerciseStore(context),
     val settings: SettingsStore = SettingsStore(context),
     val streaks: StreakStore = StreakStore(context),
+    val receivedStreaks: ReceivedStreakStore = ReceivedStreakStore(context),
     val circles: CircleStore = CircleStore(context),
     val rules: RulesStore = RulesStore(context),
     val encouragement: EncouragementStore = EncouragementStore(context),

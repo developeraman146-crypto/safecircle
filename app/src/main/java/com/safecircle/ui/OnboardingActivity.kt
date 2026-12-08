@@ -29,10 +29,8 @@ import com.safecircle.circle.Pairing
 import com.safecircle.security.DnsEnforcer
 import com.safecircle.security.FamilyResolver
 import com.safecircle.security.GuardianService
-import com.safecircle.security.PinGate
+import com.safecircle.security.PinGateProvider
 import com.safecircle.security.SafeCircleDeviceAdmin
-import com.safecircle.security.BuddyPinStore
-import com.safecircle.core.SystemClock
 
 /**
  * Onboarding — six steps.
@@ -208,7 +206,7 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun applyDns() {
-        val gate = PinGate(BuddyPinStore(this), SystemClock)
+        val gate = PinGateProvider.get(this)
         val enforcer = DnsEnforcer(this, gate)
         val resolver = FamilyResolver.fromId(repo.settings.get(SettingsKeys.RESOLVER))
         when (enforcer.applyProtection(resolver)) {

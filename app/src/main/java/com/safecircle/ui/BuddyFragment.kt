@@ -44,6 +44,17 @@ class BuddyFragment : Fragment(R.layout.fragment_buddy) {
         acceptPairing(pairing)
     }
 
+    /**
+     * Streak handoff. There is no server, so a buddy's number arrives the only honest way it
+     * can: they choose to show it, and this phone reads the one integer in that QR.
+     */
+    private val streakScanLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
+            val raw = result.data?.getStringExtra(ScannerActivity.EXTRA_RESULT) ?: return@registerForActivityResult
+            receiveStreak(raw)
+        }
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_buddy, container, false)
 
@@ -56,6 +67,10 @@ class BuddyFragment : Fragment(R.layout.fragment_buddy) {
             scanLauncher.launch(Intent(requireContext(), ScannerActivity::class.java))
         }
         view.findViewById<Button>(R.id.btnSendEncourage).setOnClickListener { sendEncouragement() }
+        view.findViewById<Button>(R.id.btnShareStreak).setOnClickListener { shareMyStreak() }
+        view.findViewById<Button>(R.id.btnReceiveStreak).setOnClickListener {
+            streakScanLauncher.launch(Intent(requireContext(), ScannerActivity::class.java))
+        }
 
         val share = view.findViewById<MaterialSwitch>(R.id.switchShare)
         share.isChecked = repo.settings.getBoolean(SettingsKeys.SHARE_STREAKS, false)
@@ -109,6 +124,66 @@ class BuddyFragment : Fragment(R.layout.fragment_buddy) {
         }
         if (self != null) repo.encouragement.markAllSeen(self)
         share.isChecked = sharing
+    }
+
+    /**
+     * Shows a QR with this phone's streak — and nothing else. Refuses when sharing is off,
+     * because a code that contradicts the switch would make the switch meaningless.
+     */
+    private fun shareMyStreak() {
+        val context = requireContext()
+        if (!repo.settings.getBoolean(SettingsKeys.SHARE_STREAKS, false)) {
+            Toast.makeText(context, R.string.streak_share_off, Toast.LENGTH_LONG).show()
+            return
+        }
+        val circle = manager.activeCircle() ?: return
+        val self = repo.circles.selfMemberId() ?: return
+        val streak = repo.streaks.current(self)
+        val day = java.time.LocalDate.now().toString()
+        val payload = com.safecircle.circle.StreakShare.payload(circle.id, self, streak, day)
+        val encoded = com.safecircle.circle.StreakShare.encode(payload)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.streak_share_title)
+            .setMessage(R.string.streak_share_explain)
+            .setPositiveButton(R.string.streak_share_btn) { _, _ ->
+                QrDialogs.show(context, encoded, context.getString(R.string.streak_share_title))
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /** Applies a scanned streak share, validating circle, freshness and membership first. */
+    private fun receiveStreak(raw: String) {
+        val context = requireContext()
+        val payload = com.safecircle.circle.StreakShare.decode(raw)
+        if (payload == null) {
+            val stale = raw.startsWith("${com.safecircle.circle.StreakShare.SCHEME}://streak/")
+            Toast.makeText(
+                context,
+                if (stale) R.string.streak_received_stale else R.string.streak_received_not_a_streak,
+                Toast.LENGTH_LONG,
+            ).show()
+            return
+        }
+        val circle = manager.activeCircle()
+        if (circle == null || circle.id != payload.circleId) {
+            Toast.makeText(context, R.string.streak_received_wrong_circle, Toast.LENGTH_LONG).show()
+            return
+        }
+        val known = repo.circles.buddies(circle.id).any { it.memberId == payload.memberId }
+        if (!known) {
+            Toast.makeText(context, R.string.streak_received_unknown_buddy, Toast.LENGTH_LONG).show()
+            return
+        }
+        repo.receivedStreaks.put(
+            memberId = payload.memberId,
+            circleId = payload.circleId,
+            streak = payload.streak,
+            sharedDay = payload.day,
+            now = System.currentTimeMillis(),
+        )
+        Toast.makeText(context, context.getString(R.string.streak_received, payload.streak), Toast.LENGTH_LONG).show()
+        reload()
     }
 
     private fun showMyCode() {

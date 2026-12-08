@@ -61,6 +61,21 @@ class DatesAndRulesTest {
     }
 
     @Test
+    fun `blocked app decision matches the rule window exactly`() {
+        val rules = listOf(
+            com.safecircle.data.BlockedApp("com.browser", "Browser", 23 * 60, 6 * 60, true),
+            com.safecircle.data.BlockedApp("com.game", "Game", 0, 1439, false),
+        )
+        fun blocked(pkg: String, minute: Int) =
+            rules.any { it.packageName == pkg && it.activeAt(minute) }
+
+        assertTrue(blocked("com.browser", 23 * 60 + 30))
+        assertFalse(blocked("com.browser", 12 * 60))
+        assertFalse("disabled rules never block", blocked("com.game", 12 * 60))
+        assertFalse("unknown packages never block", blocked("com.other", 23 * 60 + 30))
+    }
+
+    @Test
     fun `daily exercise is stable per day and rotates across days`() {
         val today = MicroExercises.forDay("2025-12-08")
         val again = MicroExercises.forDay("2025-12-08")

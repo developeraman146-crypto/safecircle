@@ -67,6 +67,7 @@ class DbOpenHelper(context: Context) : SQLiteOpenHelper(
             """.trimIndent(),
         )
         db.execSQL("INSERT INTO ${DbContract.T_PLAN}(id, when_then, values_text, call_buddy_enabled) VALUES(1, 'cold_water', '', 1)")
+        createReceivedStreak(db)
 
         db.execSQL(
             """
@@ -173,8 +174,33 @@ class DbOpenHelper(context: Context) : SQLiteOpenHelper(
         )
     }
 
+    /**
+     * A buddy's shared streak, as received by an explicit QR handoff.
+     *
+     * This table exists so that "the buddy sees only a streak" is true across two phones with
+     * no server. It holds exactly three things: who shared, the integer they shared, and the
+     * day it was true. There is no column that could hold an urge, a note, a site, or a plan.
+     */
+    private fun createReceivedStreak(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS ${DbContract.T_RECEIVED_STREAK} (
+              member_id TEXT PRIMARY KEY,
+              circle_id TEXT NOT NULL,
+              streak INTEGER NOT NULL,
+              shared_day TEXT NOT NULL,
+              received_at INTEGER NOT NULL
+            )
+            """.trimIndent(),
+        )
+    }
+
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // v1 has no migrations yet. When bumping DB_VERSION, add an explicit, tested
-        // migration here — never drop user data silently.
+        // Migrations are explicit and additive. Never drop user data: this database is the
+        // only copy of someone's private log.
+        if (oldVersion < 2) {
+            // v2 adds the received-streak handoff table. Additive; no backfill needed.
+            createReceivedStreak(db)
+        }
     }
 }
