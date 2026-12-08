@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Buddy / circle screen.
+
+  The privacy statement is not a footnote here: it is the first thing under the title,
+  and the sharing switch sits directly beneath it, because this is the one place in the
+  app where anything can cross a device boundary.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Title"
+            android:text="@string/buddy_title" />
+
+        <!-- Privacy promise, first. -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_lock" />
+                <TextView style="@style/ProtectTitle" android:text="@string/buddy_visibility_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/buddy_visibility_body" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Body"
+                    android:text="@string/buddy_share_toggle" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchShare"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/touch_min"
+                    android:minWidth="@dimen/touch_min" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvShareState"
+                style="@style/ProtectCaption"
+                android:text="@string/buddy_share_warning_off" />
+        </LinearLayout>
+
+        <!-- Buddies list -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout
+                android:id="@+id/listBuddies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/emptyBuddies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+                    android:text="@string/buddy_empty_title" />
+
+                <TextView
+                    style="@style/ProtectBody"
+                    android:text="@string/buddy_empty_body" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShowCode"
+                style="@style/Widget.SafeCircle.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/buddy_show_code" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScanCode"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/buddy_scan_code" />
+        </LinearLayout>
+
+        <!-- Encouragement -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_heart" />
+                <TextView style="@style/ProtectTitle" android:text="@string/buddy_encourage_title" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etEncourage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:minHeight="@dimen/touch_min"
+                android:background="@drawable/bg_pin_cell"
+                android:padding="16dp"
+                android:hint="@string/buddy_encourage_hint"
+                android:inputType="textCapSentences"
+                android:maxLength="200"
+                android:importantForAutofill="no" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSendEncourage"
+                style="@style/Widget.SafeCircle.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/buddy_encourage_send" />
+        </LinearLayout>
+
+        <!-- Inbox -->
+        <LinearLayout style="@style/ProtectCard" android:layout_marginBottom="@dimen/space_xl">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_buddy" />
+                <TextView style="@style/ProtectTitle" android:text="@string/buddy_inbox_title" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/listInbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvInboxEmpty"
+                style="@style/ProtectCaption"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/buddy_inbox_empty" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

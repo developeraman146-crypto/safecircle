@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SafeCircle themes.
+
+  Material 3 (DayNight) so dark mode is a first-class citizen: at 2am the app should not
+  flash white. Big touch targets come from the dimens, not from here.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SafeCircle" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sc_primary</item>
+        <item name="colorOnPrimary">@color/sc_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sc_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sc_on_primary_container</item>
+        <item name="colorSecondary">@color/sc_sage</item>
+        <item name="colorSecondaryContainer">@color/sc_sage_container</item>
+        <item name="android:colorBackground">@color/sc_background</item>
+        <item name="colorSurface">@color/sc_surface</item>
+        <item name="colorSurfaceVariant">@color/sc_surface_variant</item>
+        <item name="colorOnSurface">@color/sc_on_background</item>
+        <item name="colorOnSurfaceVariant">@color/sc_on_surface_variant</item>
+        <item name="colorOutline">@color/sc_outline</item>
+        <item name="android:statusBarColor">@color/sc_background</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:navigationBarColor">@color/sc_background</item>
+        <item name="android:windowBackground">@color/sc_background</item>
+        <item name="materialButtonStyle">@style/Widget.SafeCircle.Button</item>
+        <item name="android:letterSpacing">0.0</item>
+    </style>
+
+    <!-- The urge moment: a separate, quieter theme. -->
+    <style name="Theme.SafeCircle.Urge" parent="Theme.SafeCircle">
+        <item name="android:colorBackground">@color/sc_urge_bg</item>
+        <item name="colorSurface">@color/sc_urge_card</item>
+        <item name="colorOnSurface">@color/sc_urge_text</item>
+        <item name="colorPrimary">@color/sc_urge_accent</item>
+        <item name="colorOnPrimary">#08201D</item>
+        <item name="android:statusBarColor">@color/sc_urge_bg</item>
+        <item name="android:windowBackground">@color/sc_urge_bg</item>
+    </style>
+
+    <!-- Big, easy tap targets. 56dp minimum everywhere; the urge CTA is 88dp. -->
+    <style name="Widget.SafeCircle.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.SafeCircle.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="cornerRadius">18dp</item>
+    </style>
+
+    <style name="Widget.SafeCircle.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="cornerRadius">18dp</item>
+    </style>
+
+    <style name="Widget.SafeCircle.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/sc_surface</item>
+        <item name="contentPadding">20dp</item>
+    </style>
+
+    <style name="TextAppearance.SafeCircle.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.SafeCircle.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.SafeCircle.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="TextAppearance.SafeCircle.Caption" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/sc_on_surface_variant</item>
+    </style>
+
+    <!-- Bengali and English sit next to each other, so the Bengali line needs a font that
+         renders conjuncts correctly on every API level 26+ device. -->
+    <style name="TextAppearance.SafeCircle.Bengali" parent="TextAppearance.SafeCircle.Body">
+        <item name="android:fontFamily" tools:targetApi="o">sans-serif</item>
+    </style>
+
+    <!-- Six equal feeling chips on the urge screen: big, even, one-handed. -->
+    <style name="Widget.SafeCircle.Button.Feeling" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/touch_big</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">22dp</item>
+    </style>
+
+    <style name="Widget.SafeCircle.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/touch_min</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Protection cards share one shape and one spacing rhythm. -->
+    <style name="ProtectCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:background">@drawable/bg_round_card</item>
+        <item name="android:padding">20dp</item>
+    </style>
+
+    <style name="ProtectHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="ProtectIcon">
+        <item name="android:layout_width">@dimen/icon_m</item>
+        <item name="android:layout_height">@dimen/icon_m</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="ProtectTitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeCircle.Section</item>
+    </style>
+
+    <style name="ProtectBody">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeCircle.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="ProtectState">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sc_primary</item>
+    </style>
+
+    <style name="ProtectCaption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.SafeCircle.Caption</item>
+    </style>
+
+    <!-- PIN keypad: 72dp cells, unmistakable, no accidental neighbours. -->
+    <style name="PinKey" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="PinKey.Ok" parent="PinKey">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Onboarding -->
+    <style name="OnbStep">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="OnbTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="OnbBody">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="OnbBullet" parent="OnbBody">
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="OnbWarning">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sc_amber</item>
+    </style>
+
+    <style name="OnbLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="OnbInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/touch_min</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@drawable/bg_pin_cell</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Bottom navigation item: the whole cell is the tap target. -->
+    <style name="NavItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="NavIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:contentDescription">@null</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="NavLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Theme.SafeCircle.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+    </style>
+</resources>

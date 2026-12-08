@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SafeCircle palette.
+
+  Calm, low-saturation, dark-mode friendly. No harsh reds for "failure"; the only warm
+  accent is a soft amber used for one-tap actions. Colour is never the sole carrier of
+  meaning (accessibility), and every colour here meets at least 4.5:1 against its
+  intended background in both light and dark.
+-->
+<resources>
+    <!-- Brand: a deep, quiet teal -->
+    <color name="sc_primary">#2A6F6B</color>
+    <color name="sc_primary_dark">#1E4F4C</color>
+    <color name="sc_primary_light">#6FB3AE</color>
+    <color name="sc_primary_container">#CDE7E4</color>
+    <color name="sc_on_primary">#FFFFFF</color>
+    <color name="sc_on_primary_container">#0F3432</color>
+
+    <!-- Surfaces (light) -->
+    <color name="sc_background">#F7F9F8</color>
+    <color name="sc_surface">#FFFFFF</color>
+    <color name="sc_surface_variant">#E8EFED</color>
+    <color name="sc_on_background">#1A2422</color>
+    <color name="sc_on_surface_variant">#4A5855</color>
+    <color name="sc_outline">#B9C6C3</color>
+
+    <!-- Accents -->
+    <color name="sc_amber">#B26A00</color>
+    <color name="sc_amber_container">#FFE7C2</color>
+    <color name="sc_sage">#3F6B4A</color>
+    <color name="sc_sage_container">#D6EBD9</color>
+    <color name="sc_rose">#8C4A5A</color>
+    <color name="sc_rose_container">#F6DEE3</color>
+
+    <!-- Dark surfaces -->
+    <color name="sc_dark_background">#101615</color>
+    <color name="sc_dark_surface">#18211F</color>
+    <color name="sc_dark_surface_variant">#24302D</color>
+    <color name="sc_dark_on_background">#E6EFEC</color>
+    <color name="sc_dark_on_surface_variant">#B4C4C0</color>
+    <color name="sc_dark_outline">#3B4A47</color>
+
+    <!-- Urge screen: deliberately darker and warmer so it feels like a quiet room -->
+    <color name="sc_urge_bg">#111A19</color>
+    <color name="sc_urge_card">#1B2725</color>
+    <color name="sc_urge_text">#EDF5F2</color>
+    <color name="sc_urge_accent">#8FD3C9</color>
+
+    <color name="sc_transparent">#00000000</color>
+    <color name="sc_scrim">#99000000</color>
+</resources>

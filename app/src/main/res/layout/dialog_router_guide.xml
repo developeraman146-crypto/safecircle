@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Router guide. Long-form, so it is a full screen instead of a cramped dialog. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView style="@style/OnbTitle" android:layout_marginTop="0dp" android:text="@string/router_title" />
+        <TextView style="@style/OnbBody" android:text="@string/router_intro" />
+
+        <TextView style="@style/OnbBody" android:layout_marginTop="16dp" android:text="1." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_1" />
+        <TextView style="@style/OnbBody" android:text="2." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_2" />
+        <TextView style="@style/OnbBody" android:text="3." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_3" />
+        <TextView style="@style/OnbBody" android:text="4." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_4" />
+        <TextView style="@style/OnbBody" android:text="5." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_5" />
+        <TextView style="@style/OnbBody" android:text="6." />
+        <TextView style="@style/OnbBody" android:text="@string/router_step_6" />
+
+        <TextView style="@style/OnbWarning" android:text="@string/router_note" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopyDns"
+            style="@style/Widget.SafeCircle.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/protect_dns_choose" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCloseRouter"
+            style="@style/Widget.SafeCircle.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginBottom="@dimen/space_xl"
+            android:text="@string/close" />
+    </LinearLayout>
+</ScrollView>

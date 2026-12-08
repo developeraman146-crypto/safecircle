@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SafeCircle strings — English master file.
+
+  TO ADD A LANGUAGE: copy this file to values-<code>/strings.xml, translate the values,
+  and leave the keys untouched. Never hard-code user-facing text in Kotlin; if a line is
+  missing here, add it here first. See docs/CONTRIBUTING_LANGUAGE.md.
+
+  Tone rules for every string in this file:
+    - encouraging, never shaming
+    - short enough to read at 2am
+    - no clinical language, no "addiction", no "failure"
+-->
+<resources>
+
+    <string name="app_name">SafeCircle</string>
+    <string name="app_tagline">A private circle that helps you keep your own word.</string>
+
+    <!-- ===== Common ===== -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="skip">Skip for now</string>
+    <string name="continue_label">Continue</string>
+    <string name="share">Share</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="unknown">Unknown</string>
+    <string name="learn_more">Learn more</string>
+    <string name="one_moment">One moment…</string>
+    <string name="not_now">Not now</string>
+
+    <!-- ===== Bottom navigation (English + Bengali labels on purpose) ===== -->
+    <string name="nav_home">Home</string>
+    <string name="nav_home_bn">হোম</string>
+    <string name="nav_urge">Urge</string>
+    <string name="nav_buddy">Buddy</string>
+    <string name="nav_protect">Protect</string>
+    <string name="nav_more">More</string>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_welcome_title">Welcome to SafeCircle</string>
+    <string name="onb_welcome_body">This app is yours. It has no ads, no accounts, no tracking, and it cannot send anything off your phone — it has no internet permission at all.</string>
+    <string name="onb_welcome_point_1">Your buddy holds the unlock PIN, not you. That is the point.</string>
+    <string name="onb_welcome_point_2">Your feelings, notes and urges never leave this phone.</string>
+    <string name="onb_welcome_point_3">Your buddy only ever sees your streak count — never anything else.</string>
+    <string name="onb_language_title">Choose your language</string>
+    <string name="onb_language_body">You can change this any time in More.</string>
+    <string name="onb_circle_title">Start a circle, or join one</string>
+    <string name="onb_circle_body">A circle is you and one or two friends. Each circle is independent: its own buddies, its own PIN, its own rules.</string>
+    <string name="onb_create_circle">Start a new circle</string>
+    <string name="onb_join_circle">Join with a QR code</string>
+    <string name="onb_my_name">Your name in the circle</string>
+    <string name="onb_circle_name">Circle name</string>
+    <string name="onb_name_hint">e.g. Aman</string>
+    <string name="onb_circle_hint">e.g. Our circle</string>
+    <string name="onb_pair_title">Pair with your buddy</string>
+    <string name="onb_pair_body">Show this code to your buddy. When they scan it, you two are linked. No account, no server — the code only carries your names and a random circle id.</string>
+    <string name="onb_pin_title">Your buddy sets the PIN</string>
+    <string name="onb_pin_body">Hand the phone to your buddy now. They choose a 4–8 digit PIN and type it themselves. You will never see it, and the app stores only a scrambled fingerprint of it — never the PIN.</string>
+    <string name="onb_pin_warning">Do not type a PIN you will remember for yourself. The whole protection depends on this PIN belonging to your buddy.</string>
+    <string name="onb_pin_label">Buddy PIN (4–8 digits)</string>
+    <string name="onb_pin_confirm">Type it again</string>
+    <string name="onb_pin_mismatch">Those two PINs are different. Try again.</string>
+    <string name="onb_pin_too_short">Use at least 4 digits.</string>
+    <string name="onb_pin_saved">PIN saved by your buddy. You can hand the phone back now.</string>
+    <string name="onb_permissions_title">Two permissions, that is all</string>
+    <string name="onb_permissions_body">SafeCircle asks for as little as possible. Each one has a single job:</string>
+    <string name="onb_perm_notifications_title">Notifications</string>
+    <string name="onb_perm_notifications_body">So the app can tell you "protection is off" and send gentle coach reminders. Nothing else.</string>
+    <string name="onb_perm_dns_title">Private DNS</string>
+    <string name="onb_perm_dns_body">One tap turns on a family DNS resolver for the whole phone — every browser and app. This is the core protection.</string>
+    <string name="onb_permissions_optional_title">Optional, but they make it stronger</string>
+    <string name="onb_perm_admin_title">Uninstall protection (Device Admin)</string>
+    <string name="onb_perm_admin_body">Stops the app being removed without your buddy. It does not give SafeCircle any power over your data, camera or passwords.</string>
+    <string name="onb_perm_access_title">Reels/Shorts pause (Accessibility)</string>
+    <string name="onb_perm_access_body">Shows a calm pause screen when a Reels or Shorts feed opens. It reads no text, no messages, no keystrokes — only which app is on screen.</string>
+    <string name="onb_perm_overlay_title">Pause screen on top</string>
+    <string name="onb_perm_overlay_body">Needed so the pause can appear over Instagram, Facebook or YouTube.</string>
+    <string name="onb_finish">Finish setup</string>
+    <string name="onb_ready_title">You are set up</string>
+    <string name="onb_ready_body">Protection is on. If you ever need to change a lock setting, your buddy will type their PIN. Everything else is just for you.</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_anon">Hello</string>
+    <string name="home_streak_label">Current streak</string>
+    <string name="home_streak_days">%1$d</string>
+    <string name="home_streak_unit">days of keeping your word</string>
+    <string name="home_streak_zero">Today is a good day to begin.</string>
+    <string name="home_urge_cta">I have an urge</string>
+    <string name="home_urge_cta_bn">তাড়না লাগছে</string>
+    <string name="home_protection_title">Protection</string>
+    <string name="home_protection_on">On — %1$s</string>
+    <string name="home_protection_off">Off</string>
+    <string name="home_protection_tampered">Changed away from the family resolver</string>
+    <string name="home_exercise_title">Today, in 30 seconds</string>
+    <string name="home_exercise_done">Done today. Nice.</string>
+    <string name="home_exercise_mark">I did it</string>
+    <string name="home_plan_title">Your when–then</string>
+    <string name="home_plan_when">When an urge comes, I will: %1$s</string>
+    <string name="home_plan_edit">Edit plan</string>
+    <string name="home_coach_title">Your coach noticed</string>
+    <string name="home_coach_empty">After a few urges, your coach will quietly learn your patterns — on this phone only.</string>
+    <string name="home_call_buddy">Call my buddy</string>
+    <string name="home_call_buddy_bn">বন্ধুকে কল করুন</string>
+    <string name="home_streak_shared_note">Your buddy sees only this number, and only if you turned sharing on.</string>
+
+    <!-- ===== Urge moment ===== -->
+    <string name="urge_title">You are here. That is okay.</string>
+    <string name="urge_subtitle">What is it like right now? No typing. One tap.</string>
+    <string name="urge_bored">Bored</string>
+    <string name="urge_lonely">Lonely</string>
+    <string name="urge_stressed">Stressed</string>
+    <string name="urge_tired">Tired</string>
+    <string name="urge_angry">Angry</string>
+    <string name="urge_sad">Sad</string>
+    <string name="urge_feeling_chosen">Thanks for naming it. Now, one small step.</string>
+    <string name="urge_your_step">Your step</string>
+    <string name="urge_did_it">I did it</string>
+    <string name="urge_did_it_bn">আমি করেছি</string>
+    <string name="urge_passed">It passed on its own</string>
+    <string name="urge_slipped">I slipped</string>
+    <string name="urge_call_buddy">Call my buddy</string>
+    <string name="urge_call_buddy_bn">বন্ধুকে কল করুন</string>
+    <string name="urge_breath_title">Breathe with me</string>
+    <string name="urge_breath_start">Start 4–6 breathing</string>
+    <string name="urge_breath_in">Breathe in…</string>
+    <string name="urge_breath_out">Breathe out…</string>
+    <string name="urge_coach_title">Your coach says</string>
+    <string name="urge_next_step">Next</string>
+    <string name="urge_close">I am okay now</string>
+    <string name="urge_note_optional">Add a private note (optional)</string>
+    <string name="urge_note_hint">Only you can read this.</string>
+    <string name="urge_saved">Saved on this phone. Only for you.</string>
+    <string name="urge_streak_now">%1$d in a row</string>
+
+    <!-- ===== Buddy ===== -->
+    <string name="buddy_title">Your circle</string>
+    <string name="buddy_empty_title">No buddy yet</string>
+    <string name="buddy_empty_body">Pair with a friend so someone else holds the unlock PIN. It takes about two minutes.</string>
+    <string name="buddy_pair_now">Pair now</string>
+    <string name="buddy_show_code">Show my code</string>
+    <string name="buddy_scan_code">Scan a code</string>
+    <string name="buddy_streak_label">%1$d-day streak</string>
+    <string name="buddy_streak_none">streak not shared</string>
+    <string name="buddy_visibility_title">What your buddy can see</string>
+    <string name="buddy_visibility_body">Only your streak count — and only if you turn sharing on below. Never your feelings, your urge log, your notes, your plan, or any site. Ever.</string>
+    <string name="buddy_share_toggle">Share my streak with buddies</string>
+    <string name="buddy_share_warning_on">Sharing on. Your buddies can see the number, nothing else.</string>
+    <string name="buddy_share_warning_off">Sharing off. Buddies see no number at all.</string>
+    <string name="buddy_encourage_title">Send some encouragement</string>
+    <string name="buddy_encourage_hint">One short line. Kind words only.</string>
+    <string name="buddy_encourage_send">Send</string>
+    <string name="buddy_inbox_title">From your buddy</string>
+    <string name="buddy_inbox_empty">Nothing yet. That is fine.</string>
+    <string name="buddy_pin_locked_note">Lock settings need your buddy\'s PIN.</string>
+    <string name="buddy_call">Call</string>
+
+    <!-- ===== Lock / PIN gate ===== -->
+    <string name="lock_title">Ask your buddy</string>
+    <string name="lock_subtitle">Type the PIN your buddy set. This action changes your protection, so it needs them.</string>
+    <string name="lock_pin_hint">Buddy PIN</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_denied">That PIN is not right.</string>
+    <string name="lock_cooldown">Too many tries. Wait %1$d seconds, then try again.</string>
+    <string name="lock_no_pin">No buddy PIN is set yet. Finish setup with your buddy first.</string>
+    <string name="lock_forgot_title">If your buddy has forgotten</string>
+    <string name="lock_forgot_body">The app cannot recover the PIN — it only stores a scrambled fingerprint. The way back is to pair again with your buddy present. That friction is the feature, not a bug.</string>
+    <string name="lock_after_action">Unlocked for one action. The lock returns straight after.</string>
+
+    <!-- ===== Protect tab ===== -->
+    <string name="protect_title">Protection</string>
+    <string name="protect_dns_title">Family DNS</string>
+    <string name="protect_dns_desc">Stops adult, gambling, phishing and malware domains from resolving — in every browser and app.</string>
+    <string name="protect_dns_current">Current: %1$s</string>
+    <string name="protect_dns_apply">Turn on protection</string>
+    <string name="protect_dns_manual">The system did not allow the change. Open Settings and paste the resolver name.</string>
+    <string name="protect_dns_open_settings">Open Private DNS settings</string>
+    <string name="protect_dns_choose">Resolver</string>
+    <string name="protect_dns_change">Change resolver</string>
+    <string name="protect_safesearch_title">SafeSearch and Restricted Mode</string>
+    <string name="protect_safesearch_body">The family resolvers enforce SafeSearch for Google, Bing and DuckDuckGo, and Restricted Mode on YouTube — on every browser and app, not just the ones SafeCircle knows about.</string>
+    <string name="protect_apps_title">Block apps</string>
+    <string name="protect_apps_desc">Choose apps to block, with optional hours (e.g. browsers 11pm–6am).</string>
+    <string name="protect_apps_add">Add an app</string>
+    <string name="protect_apps_none">No app blocks yet.</string>
+    <string name="protect_apps_window">%1$s–%2$s</string>
+    <string name="protect_apps_always">All day</string>
+    <string name="protect_domains_title">Block websites</string>
+    <string name="protect_domains_desc">Add domains to block. They are blocked in SafeCircle\'s own browser-shield list, and the family resolver blocks known adult domains system-wide.</string>
+    <string name="protect_domains_hint">example.com</string>
+    <string name="protect_domains_add">Block</string>
+    <string name="protect_domains_none">No custom domains yet.</string>
+    <string name="protect_reels_title">Pause Reels and Shorts</string>
+    <string name="protect_reels_desc">A calm pause screen when the Reels or Shorts feed opens. You can dismiss it — the point is the pause, not a trap.</string>
+    <string name="protect_bypass_title">VPN, Tor and proxy</string>
+    <string name="protect_bypass_desc">These can route around DNS filtering, so SafeCircle watches for them and tells you honestly when one is on.</string>
+    <string name="protect_bypass_ok">Nothing detected. Good.</string>
+    <string name="protect_bypass_vpn_active">A VPN is active right now, so DNS filtering may not apply.</string>
+    <string name="protect_bypass_apps">%1$d bypass app(s) installed: %2$s</string>
+    <string name="protect_guardian_title">Guardian</string>
+    <string name="protect_guardian_desc">A quiet background check every minute: DNS, VPN, nudges. No network use at all.</string>
+    <string name="protect_guardian_on">Guardian is running</string>
+    <string name="protect_guardian_off">Guardian is stopped</string>
+    <string name="protect_guardian_stop">Stop guardian (buddy PIN)</string>
+    <string name="protect_guardian_start">Start guardian</string>
+    <string name="protect_router_title">Cover the whole home</string>
+    <string name="protect_router_desc">Set the family DNS on your Wi-Fi router once, and the TV, laptop and console are covered too.</string>
+    <string name="protect_router_open">Open router guide</string>
+    <string name="protect_change_needs_pin">Changing protection off needs your buddy\'s PIN.</string>
+
+    <!-- ===== Router guide ===== -->
+    <string name="router_title">Router setup</string>
+    <string name="router_intro">This covers every device on your Wi-Fi at once: TVs, laptops, consoles, and any phone that has not been set up yet.</string>
+    <string name="router_step_1">Open your router\'s admin page. It is usually 192.168.0.1 or 192.168.1.1 — the address is printed on the router itself.</string>
+    <string name="router_step_2">Log in. The default username and password are on the router sticker too. Change the password while you are there.</string>
+    <string name="router_step_3">Find the DNS settings. Look under Internet, WAN, DHCP, or LAN → DNS.</string>
+    <string name="router_step_4">Set both DNS servers to 1.1.1.3 and 1.0.0.3 (Cloudflare for Families) — or the CleanBrowsing Family addresses your provider lists.</string>
+    <string name="router_step_5">Turn on "Block external DNS" or "Force DNS" if your router has it, so devices cannot use their own DNS.</string>
+    <string name="router_step_6">Save and restart the router. Then open a device and check that adult sites do not load.</string>
+    <string name="router_note">Tip: if you can also set DoT (DNS-over-TLS), use family.cloudflare-dns.com or family-filter-dns.cleanbrowsing.org so the lookup is encrypted as well.</string>
+
+    <!-- ===== More / settings ===== -->
+    <string name="more_title">More</string>
+    <string name="more_language">Language</string>
+    <string name="more_coach_title">Coach reminders</string>
+    <string name="more_coach_desc">A gentle heads-up before your usual time. On-device only.</string>
+    <string name="more_smart_nudges">Smart nudges</string>
+    <string name="more_smart_nudges_desc">Late-night and long-idle reminders, computed on this phone.</string>
+    <string name="more_plan">Your when–then plan</string>
+    <string name="more_values">Your reason (private)</string>
+    <string name="more_values_hint">Your own words. The coach uses these, and nobody else ever sees them.</string>
+    <string name="more_export">Export circle settings</string>
+    <string name="more_export_desc">Show a QR code another phone can scan to start with your rules.</string>
+    <string name="more_import">Import circle settings</string>
+    <string name="more_import_desc">Scan or paste a code from another circle.</string>
+    <string name="more_export_include_pin">Include the lock (PIN fingerprint)</string>
+    <string name="more_export_pin_warning">Anyone who scans this code can keep your lock on a replacement phone. It contains only a scrambled fingerprint, never the PIN.</string>
+    <string name="more_privacy">Privacy, in plain words</string>
+    <string name="more_privacy_body">SafeCircle has no internet permission. There is no account, no ads, no analytics, and no crash reporting. Your urge log, notes, plan, exercises and coach data live in this app\'s private storage and are never uploaded. The only thing that ever leaves this phone is your streak number, and only if you switch sharing on.</string>
+    <string name="more_about">About SafeCircle</string>
+    <string name="more_version">Version %1$s</string>
+    <string name="more_license">Free and open source, MIT licence. No subscriptions. No money anywhere in this project.</string>
+    <string name="more_source">Source code</string>
+    <string name="more_erase_title">Erase my private data</string>
+    <string name="more_erase_desc">Deletes your urge log, notes, exercises and plan from this phone. Cannot be undone.</string>
+    <string name="more_erase_confirm">Erase everything I wrote?</string>
+    <string name="more_erase_done">Erased.</string>
+    <string name="more_pin_section">Lock</string>
+    <string name="more_pin_note">The unlock PIN is held by your buddy. This app has no way to show or change it here.</string>
+
+    <!-- ===== QR ===== -->
+    <string name="qr_title">Scan a code</string>
+    <string name="qr_align">Point the camera at the QR code</string>
+    <string name="qr_permission_needed">SafeCircle needs the camera to read a code. It is used only while this screen is open.</string>
+    <string name="qr_grant">Allow camera</string>
+    <string name="qr_paste_title">Or paste the code</string>
+    <string name="qr_paste_hint">safecircle://…</string>
+    <string name="qr_paste_use">Use this code</string>
+    <string name="qr_invalid">That code could not be read. Check it and try again.</string>
+    <string name="qr_show_title">Your code</string>
+    <string name="qr_show_body">Have your buddy scan this with SafeCircle. Nothing private is inside.</string>
+
+    <!-- ===== Notifications ===== -->
+    <string name="channel_guardian">Protection status</string>
+    <string name="channel_guardian_desc">Quiet status line about your protection. No badges.</string>
+    <string name="channel_nudge">Coach reminders</string>
+    <string name="channel_nudge_desc">Gentle heads-ups before your usual time.</string>
+    <string name="channel_buddy">Your buddy</string>
+    <string name="channel_buddy_desc">Encouragement from people in your circle.</string>
+    <string name="guard_running_title">SafeCircle is protecting this phone</string>
+    <string name="guard_running_text">Local checks only. No network use.</string>
+    <string name="guard_ok_title">Protected — %1$s</string>
+    <string name="guard_ok_text">Family DNS is on. SafeSearch and Restricted Mode are enforced.</string>
+    <string name="guard_off_title">Protection is off</string>
+    <string name="guard_off_text">Private DNS is not set to the family resolver. Tap to fix — one tap.</string>
+    <string name="guard_dns_changed_title">DNS was changed</string>
+    <string name="guard_dns_changed_text">Private DNS now points to %1$s instead of the family resolver. Ask your buddy if this was not planned.</string>
+    <string name="guard_bypass_title">A bypass is possible</string>
+    <string name="guard_bypass_text">A VPN or proxy is active, so DNS filtering may not apply. Tap to see details.</string>
+    <string name="notif_protection_removed_title">Uninstall protection was turned off</string>
+    <string name="notif_protection_removed_text">Android reports the device-admin protection is no longer active. Open SafeCircle to turn it back on, and let your buddy know.</string>
+    <string name="nudge_late_title">Just checking in</string>
+    <string name="nudge_idle_title">Still here</string>
+    <string name="admin_enabled_toast">Uninstall protection is on. Removing it now needs your buddy.</string>
+    <string name="admin_disable_warning">Your buddy holds the unlock PIN for SafeCircle. Turning this off removes uninstall protection.</string>
+
+    <!-- ===== Reels pause overlay ===== -->
+    <string name="reels_pause_title">Pause. You are in the scroll.</string>
+    <string name="reels_pause_body">Nothing is wrong. This is just a gentle tap on the shoulder: is this what you meant to be doing right now?</string>
+    <string name="reels_pause_ok">I am done here</string>
+    <string name="reels_pause_plan">Take me to my plan</string>
+
+    <!-- ===== Accessibility disclosure ===== -->
+    <string name="shield_title">Before turning on the pause screen</string>
+    <string name="shield_body">SafeCircle uses Android\'s Accessibility Service for one narrow job: noticing when the Instagram, Facebook or YouTube app is showing a Reels or Shorts feed, and showing a pause screen.</string>
+    <string name="shield_what_it_reads">It reads: only which app is on screen, and the names of on-screen elements (like "reels_viewer").</string>
+    <string name="shield_what_it_never_reads">It never reads: messages, comments, passwords, your typing, your photos, or any text content.</string>
+    <string name="shield_what_it_stores">It stores: nothing. No history is kept.</string>
+    <string name="shield_agree">I understand — turn it on</string>
+
+    <!-- ===== Widget ===== -->
+    <string name="widget_urge">I have an urge</string>
+    <string name="widget_urge_bn">তাড়না লাগছে</string>
+    <string name="widget_description">One big tap for the urge moment.</string>
+
+    <!-- ===== Misc ===== -->
+    <string name="error_generic">Something went wrong. Nothing was saved.</string>
+    <string name="saved">Saved</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+    <string name="add">Add</string>
+    <string name="app_widget_tap">Tap to open</string>
+    <string name="cd_shield">Shield icon</string>
+    <string name="cd_qr">QR code</string>
+    <string name="buddy_call">Call / message</string>
+    <string name="buddy_call_no_number">No buddy number saved yet. You can open a message and write one line — no explanation needed.</string>
+    <string name="buddy_call_save_number">Save a number</string>
+    <string name="buddy_call_default_message">Hey — having a hard moment. Can you talk for a minute?</string>
+    <string name="buddy_number_title">Buddy phone number</string>
+    <string name="buddy_number_body">Stored on this phone only. SafeCircle never reads your contacts and never sends anything on its own.</string>
+    <string name="buddy_number_hint">+8801…</string>
+    <string name="more_import_done">Imported %1$d domains from “%2$s”.</string>
+</resources>

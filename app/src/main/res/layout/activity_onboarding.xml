@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Onboarding. Six small steps, each a single idea, each skippable where skipping is safe.
+  The step that cannot be skipped is the one where the BUDDY sets the PIN — that is the
+  whole app.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="6"
+            android:progress="1" />
+
+        <TextView
+            android:id="@+id/tvSkip"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginStart="@dimen/space_m"
+            android:gravity="center"
+            android:paddingHorizontal="@dimen/space_m"
+            android:textSize="15sp"
+            android:textColor="@color/sc_primary"
+            android:text="@string/skip" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/space_l">
+
+            <!-- ===== STEP 1: welcome ===== -->
+            <LinearLayout android:id="@+id/stepWelcome" style="@style/OnbStep">
+                <ImageView
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/sc_primary"
+                    android:contentDescription="@null" />
+                <TextView style="@style/OnbTitle" android:text="@string/onb_welcome_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_welcome_body" />
+                <TextView style="@style/OnbBullet" android:text="•  @string/onb_welcome_point_1" />
+                <TextView style="@style/OnbBullet" android:text="•  @string/onb_welcome_point_2" />
+                <TextView style="@style/OnbBullet" android:text="•  @string/onb_welcome_point_3" />
+            </LinearLayout>
+
+            <!-- ===== STEP 2: language ===== -->
+            <LinearLayout android:id="@+id/stepLanguage" style="@style/OnbStep" android:visibility="gone">
+                <TextView style="@style/OnbTitle" android:text="@string/onb_language_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_language_body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLangEn"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m" android:text="English" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLangBn"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s" android:text="বাংলা (Bengali)" />
+            </LinearLayout>
+
+            <!-- ===== STEP 3: circle ===== -->
+            <LinearLayout android:id="@+id/stepCircle" style="@style/OnbStep" android:visibility="gone">
+                <TextView style="@style/OnbTitle" android:text="@string/onb_circle_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_circle_body" />
+
+                <TextView style="@style/OnbLabel" android:text="@string/onb_my_name" />
+                <EditText
+                    android:id="@+id/etMyName"
+                    style="@style/OnbInput"
+                    android:hint="@string/onb_name_hint"
+                    android:inputType="textPersonName|textCapWords"
+                    android:importantForAutofill="no" />
+
+                <TextView style="@style/OnbLabel" android:text="@string/onb_circle_name" />
+                <EditText
+                    android:id="@+id/etCircleName"
+                    style="@style/OnbInput"
+                    android:hint="@string/onb_circle_hint"
+                    android:inputType="textCapSentences"
+                    android:importantForAutofill="no" />
+            </LinearLayout>
+
+            <!-- ===== STEP 4: pairing ===== -->
+            <LinearLayout android:id="@+id/stepPair" style="@style/OnbStep" android:visibility="gone">
+                <TextView style="@style/OnbTitle" android:text="@string/onb_pair_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_pair_body" />
+
+                <ImageView
+                    android:id="@+id/ivQr"
+                    android:layout_width="@dimen/qr_size"
+                    android:layout_height="@dimen/qr_size"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:contentDescription="@string/cd_qr"
+                    android:background="@android:color/white"
+                    android:padding="8dp" />
+
+                <TextView
+                    android:id="@+id/tvPairCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+                    android:textIsSelectable="true" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPairScan"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/buddy_scan_code" />
+            </LinearLayout>
+
+            <!-- ===== STEP 5: buddy PIN ===== -->
+            <LinearLayout android:id="@+id/stepPin" style="@style/OnbStep" android:visibility="gone">
+                <TextView style="@style/OnbTitle" android:text="@string/onb_pin_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_pin_body" />
+                <TextView style="@style/OnbWarning" android:text="@string/onb_pin_warning" />
+
+                <TextView style="@style/OnbLabel" android:text="@string/onb_pin_label" />
+                <EditText
+                    android:id="@+id/etPin"
+                    style="@style/OnbInput"
+                    android:inputType="numberPassword"
+                    android:maxLength="8"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no" />
+
+                <TextView style="@style/OnbLabel" android:text="@string/onb_pin_confirm" />
+                <EditText
+                    android:id="@+id/etPinConfirm"
+                    style="@style/OnbInput"
+                    android:inputType="numberPassword"
+                    android:maxLength="8"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:id="@+id/tvPinError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textColor="@color/sc_rose"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- ===== STEP 6: permissions ===== -->
+            <LinearLayout android:id="@+id/stepPermissions" style="@style/OnbStep" android:visibility="gone">
+                <TextView style="@style/OnbTitle" android:text="@string/onb_permissions_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_permissions_body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNotifications"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/onb_perm_notifications_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDns"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/onb_perm_dns_title" />
+
+                <TextView style="@style/OnbBody" android:layout_marginTop="@dimen/space_l" android:text="@string/onb_permissions_optional_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAdmin"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/onb_perm_admin_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAccessibility"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/onb_perm_access_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOverlay"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/onb_perm_overlay_title" />
+            </LinearLayout>
+
+            <!-- ===== DONE ===== -->
+            <LinearLayout android:id="@+id/stepReady" style="@style/OnbStep" android:visibility="gone">
+                <ImageView
+                    android:layout_width="72dp" android:layout_height="72dp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/sc_sage"
+                    android:contentDescription="@null" />
+                <TextView style="@style/OnbTitle" android:text="@string/onb_ready_title" />
+                <TextView style="@style/OnbBody" android:text="@string/onb_ready_body" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNext"
+        style="@style/Widget.SafeCircle.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/continue_label" />
+</LinearLayout>

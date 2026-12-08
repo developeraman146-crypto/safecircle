@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foreground: a simple shield with a circle of friends inside. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22L32,31.2V47c0,13.9 9.4,26.9 22,30.3 12.6,-3.4 22,-16.4 22,-30.3V31.2L54,22zM54,25.9l19.3,8.1V47c0,11.6 -7.4,22.6 -17.3,26.1h-4C42.1,69.6 34.7,58.6 34.7,47V34l19.3,-8.1z" />
+    <path
+        android:fillColor="#CDE7E4"
+        android:pathData="M54,40m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#CDE7E4"
+        android:pathData="M44,59c0,-3.3 4.5,-6 10,-6s10,2.7 10,6v2H44v-2z" />
+</vector>

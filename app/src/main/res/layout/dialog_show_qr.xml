@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen QR display, used for pairing and for circle export. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="@dimen/space_l">
+
+    <TextView
+        android:id="@+id/tvQrTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+        android:text="@string/qr_show_title" />
+
+    <TextView
+        android:id="@+id/tvQrBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+        android:text="@string/qr_show_body" />
+
+    <ImageView
+        android:id="@+id/ivQr"
+        android:layout_width="@dimen/qr_size"
+        android:layout_height="@dimen/qr_size"
+        android:layout_marginTop="@dimen/space_m"
+        android:background="@android:color/white"
+        android:padding="8dp"
+        android:contentDescription="@string/cd_qr" />
+
+    <TextView
+        android:id="@+id/tvQrString"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:textIsSelectable="true"
+        android:textSize="11sp"
+        android:maxLines="4"
+        android:ellipsize="end"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCopyQr"
+        style="@style/Widget.SafeCircle.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_s"
+        android:text="@string/copy" />
+</LinearLayout>

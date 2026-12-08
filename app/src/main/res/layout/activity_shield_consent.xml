@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accessibility disclosure screen: what it reads, what it never reads, what it stores. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="@dimen/space_m"
+            android:src="@drawable/ic_shield"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Title"
+            android:text="@string/shield_title" />
+
+        <TextView style="@style/OnbBody" android:text="@string/shield_body" />
+        <TextView style="@style/OnbBody" android:text="@string/shield_what_it_reads" />
+        <TextView style="@style/OnbBody" android:text="@string/shield_what_it_never_reads" />
+        <TextView style="@style/OnbBody" android:text="@string/shield_what_it_stores" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgree"
+            style="@style/Widget.SafeCircle.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/shield_agree" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelShield"
+            style="@style/Widget.SafeCircle.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:layout_marginBottom="@dimen/space_xl"
+            android:text="@string/not_now" />
+    </LinearLayout>
+</ScrollView>

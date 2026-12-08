@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SafeCircle — Bengali (বাংলা) strings.
+
+  Translated for the same tone: encouraging, never shaming, short enough to read at 2am.
+  Keys must match values/strings.xml exactly. Missing keys fall back to English so a
+  partial translation never crashes a screen.
+-->
+<resources>
+
+    <string name="app_name">SafeCircle</string>
+    <string name="app_tagline">একটা গোপন বৃত্ত, যা আপনাকে নিজের কথা রাখতে সাহায্য করে।</string>
+
+    <!-- ===== Common ===== -->
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="close">বন্ধ</string>
+    <string name="next">পরবর্তী</string>
+    <string name="back">ফিরে যান</string>
+    <string name="done">সম্পন্ন</string>
+    <string name="skip">পরে করব</string>
+    <string name="continue_label">চালিয়ে যান</string>
+    <string name="share">শেয়ার</string>
+    <string name="copy">কপি</string>
+    <string name="copied">কপি হয়েছে</string>
+    <string name="yes">হ্যাঁ</string>
+    <string name="no">না</string>
+    <string name="on">চালু</string>
+    <string name="off">বন্ধ</string>
+    <string name="unknown">অজানা</string>
+    <string name="learn_more">আরও জানুন</string>
+    <string name="one_moment">এক মুহূর্ত…</string>
+    <string name="not_now">এখন নয়</string>
+
+    <!-- ===== Bottom navigation ===== -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_home_bn">হোম</string>
+    <string name="nav_urge">তাড়না</string>
+    <string name="nav_buddy">বন্ধু</string>
+    <string name="nav_protect">সুরক্ষা</string>
+    <string name="nav_more">আরও</string>
+
+    <!-- ===== Onboarding ===== -->
+    <string name="onb_welcome_title">SafeCircle-এ স্বাগতম</string>
+    <string name="onb_welcome_body">এই অ্যাপটা আপনার। কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট নেই, কোনো ট্র্যাকিং নেই — এটা ফোনের বাইরে কিছু পাঠাতেই পারে না, কারণ এর ইন্টারনেট অনুমতিই নেই।</string>
+    <string name="onb_welcome_point_1">আনলক পিন আপনার বন্ধুর কাছে, আপনার কাছে নয়। এটাই মূল কথা।</string>
+    <string name="onb_welcome_point_2">আপনার অনুভূতি, নোট আর তাড়নার হিসাব এই ফোন ছেড়ে যায় না।</string>
+    <string name="onb_welcome_point_3">আপনার বন্ধু শুধু স্ট্রিকের সংখ্যা দেখে — আর কিছুই না।</string>
+    <string name="onb_language_title">ভাষা বেছে নিন</string>
+    <string name="onb_language_body">যেকোনো সময় আরও থেকে বদলাতে পারবেন।</string>
+    <string name="onb_circle_title">নিজের বৃত্ত শুরু করুন, বা যোগ দিন</string>
+    <string name="onb_circle_body">একটা বৃত্ত মানে আপনি আর এক-দুজন বন্ধু। প্রতিটি বৃত্ত আলাদা: নিজের বন্ধু, নিজের পিন, নিজের নিয়ম।</string>
+    <string name="onb_create_circle">নতুন বৃত্ত শুরু করুন</string>
+    <string name="onb_join_circle">QR কোড দিয়ে যোগ দিন</string>
+    <string name="onb_my_name">বৃত্তে আপনার নাম</string>
+    <string name="onb_circle_name">বৃত্তের নাম</string>
+    <string name="onb_name_hint">যেমন: আমান</string>
+    <string name="onb_circle_hint">যেমন: আমাদের বৃত্ত</string>
+    <string name="onb_pair_title">বন্ধুর সাথে জোড়া লাগান</string>
+    <string name="onb_pair_body">এই কোডটা বন্ধুকে দেখান। সে স্ক্যান করলেই আপনারা যুক্ত হবেন। কোনো অ্যাকাউন্ট বা সার্ভার নেই — কোডে শুধু আপনার নাম আর একটা এলোমেলো আইডি থাকে।</string>
+    <string name="onb_pin_title">পিন দেবেন আপনার বন্ধু</string>
+    <string name="onb_pin_body">এখন ফোনটা বন্ধুর হাতে দিন। সে নিজে ৪–৮ সংখ্যার একটা পিন বেছে নেবে আর নিজে টাইপ করবে। আপনি কখনো সেটা দেখবেন না, আর অ্যাপ শুধু এর একটা এলোমেলো ছাপ রাখে — আসল পিন নয়।</string>
+    <string name="onb_pin_warning">নিজের মনে রাখার মতো কোনো পিন টাইপ করবেন না। পুরো সুরক্ষাটা নির্ভর করে এই পিন আপনার বন্ধুর হওয়ার ওপর।</string>
+    <string name="onb_pin_label">বন্ধুর পিন (৪–৮ সংখ্যা)</string>
+    <string name="onb_pin_confirm">আবার টাইপ করুন</string>
+    <string name="onb_pin_mismatch">দুটি পিন মিলছে না। আবার চেষ্টা করুন।</string>
+    <string name="onb_pin_too_short">কমপক্ষে ৪ সংখ্যা দিন।</string>
+    <string name="onb_pin_saved">বন্ধু পিন সংরক্ষণ করেছেন। এখন ফোনটা ফেরত নিতে পারেন।</string>
+    <string name="onb_permissions_title">শুধু দুটো অনুমতি</string>
+    <string name="onb_permissions_body">SafeCircle যত সম্ভব কম চায়। প্রতিটির একটাই কাজ:</string>
+    <string name="onb_perm_notifications_title">নোটিফিকেশন</string>
+    <string name="onb_perm_notifications_body">যাতে অ্যাপ বলতে পারে "সুরক্ষা বন্ধ" আর মৃদু রিমাইন্ডার পাঠাতে পারে। আর কিছু না।</string>
+    <string name="onb_perm_dns_title">প্রাইভেট DNS</string>
+    <string name="onb_perm_dns_body">এক ট্যাপে পুরো ফোনের জন্য ফ্যামিলি DNS চালু হয় — সব ব্রাউজার আর অ্যাপে। এটাই মূল সুরক্ষা।</string>
+    <string name="onb_permissions_optional_title">ঐচ্ছিক, তবে শক্তিশালী করে</string>
+    <string name="onb_perm_admin_title">আনইনস্টল সুরক্ষা (ডিভাইস অ্যাডমিন)</string>
+    <string name="onb_perm_admin_body">বন্ধু ছাড়া অ্যাপটা মুছে ফেলা যাবে না। আপনার ডেটা, ক্যামেরা বা পাসওয়ার্ডে SafeCircle-এর কোনো ক্ষমতা এতে আসে না।</string>
+    <string name="onb_perm_access_title">রিলস/শর্টসে বিরতি (অ্যাক্সেসিবিলিটি)</string>
+    <string name="onb_perm_access_body">রিলস বা শর্টস চালু হলে একটা শান্ত বিরতি-স্ক্রিন দেখায়। কোনো লেখা, মেসেজ বা টাইপিং পড়ে না — শুধু বুঝতে পারে কোন অ্যাপ চালু আছে।</string>
+    <string name="onb_perm_overlay_title">বিরতি-স্ক্রিন উপরে দেখানো</string>
+    <string name="onb_perm_overlay_body">ইনস্টাগ্রাম, ফেসবুক বা ইউটিউবের ওপর বিরতি-স্ক্রিন দেখাতে এটা দরকার।</string>
+    <string name="onb_finish">সেটআপ শেষ করুন</string>
+    <string name="onb_ready_title">সেটআপ সম্পন্ন</string>
+    <string name="onb_ready_body">সুরক্ষা চালু আছে। লকের কোনো সেটিং বদলাতে হলে বন্ধু তার পিন টাইপ করবে। বাকিটা শুধু আপনার জন্য।</string>
+
+    <!-- ===== Home ===== -->
+    <string name="home_greeting">হ্যালো, %1$s</string>
+    <string name="home_greeting_anon">হ্যালো</string>
+    <string name="home_streak_label">চলতি স্ট্রিক</string>
+    <string name="home_streak_days">%1$d</string>
+    <string name="home_streak_unit">দিন নিজের কথা রাখার</string>
+    <string name="home_streak_zero">আজই শুরুর ভালো দিন।</string>
+    <string name="home_urge_cta">তাড়না লাগছে</string>
+    <string name="home_urge_cta_bn">তাড়না লাগছে</string>
+    <string name="home_protection_title">সুরক্ষা</string>
+    <string name="home_protection_on">চালু — %1$s</string>
+    <string name="home_protection_off">বন্ধ</string>
+    <string name="home_protection_tampered">ফ্যামিলি রিজলভার থেকে সরানো হয়েছে</string>
+    <string name="home_exercise_title">আজকের ৩০ সেকেন্ড</string>
+    <string name="home_exercise_done">আজকেরটা শেষ। দারুণ।</string>
+    <string name="home_exercise_mark">আমি করেছি</string>
+    <string name="home_plan_title">আপনার যখন–তখন</string>
+    <string name="home_plan_when">তাড়না এলে আমি করব: %1$s</string>
+    <string name="home_plan_edit">পরিকল্পনা বদলান</string>
+    <string name="home_coach_title">আপনার কোচ লক্ষ্য করেছে</string>
+    <string name="home_coach_empty">কয়েকবার তাড়না লেখার পর আপনার কোচ চুপচাপ আপনার ধরন শিখবে — শুধু এই ফোনে।</string>
+    <string name="home_call_buddy">বন্ধুকে কল করুন</string>
+    <string name="home_call_buddy_bn">বন্ধুকে কল করুন</string>
+    <string name="home_streak_shared_note">আপনার বন্ধু শুধু এই সংখ্যাটাই দেখে, আর তা-ও আপনি শেয়ারিং চালু করলে।</string>
+
+    <!-- ===== Urge moment ===== -->
+    <string name="urge_title">আপনি এখানে আছেন। এটা ঠিক আছে।</string>
+    <string name="urge_subtitle">এখন কেমন লাগছে? টাইপ করতে হবে না। এক ট্যাপ।</string>
+    <string name="urge_bored">একঘেয়ে</string>
+    <string name="urge_lonely">একা</string>
+    <string name="urge_stressed">চাপে</string>
+    <string name="urge_tired">ক্লান্ত</string>
+    <string name="urge_angry">রাগে</string>
+    <string name="urge_sad">দুঃখে</string>
+    <string name="urge_feeling_chosen">নাম দিলেন, ধন্যবাদ। এখন একটাই ছোট ধাপ।</string>
+    <string name="urge_your_step">আপনার ধাপ</string>
+    <string name="urge_did_it">আমি করেছি</string>
+    <string name="urge_did_it_bn">আমি করেছি</string>
+    <string name="urge_passed">নিজে থেকেই চলে গেছে</string>
+    <string name="urge_slipped">হাত ফসকে গেছে</string>
+    <string name="urge_call_buddy">বন্ধুকে কল করুন</string>
+    <string name="urge_call_buddy_bn">বন্ধুকে কল করুন</string>
+    <string name="urge_breath_title">আমার সাথে শ্বাস নিন</string>
+    <string name="urge_breath_start">৪–৬ শ্বাস শুরু করুন</string>
+    <string name="urge_breath_in">শ্বাস নিন…</string>
+    <string name="urge_breath_out">ছাড়ুন…</string>
+    <string name="urge_coach_title">আপনার কোচ বলছে</string>
+    <string name="urge_next_step">পরবর্তী</string>
+    <string name="urge_close">এখন ঠিক আছি</string>
+    <string name="urge_note_optional">গোপন নোট যোগ করুন (ঐচ্ছিক)</string>
+    <string name="urge_note_hint">শুধু আপনি পড়তে পারবেন।</string>
+    <string name="urge_saved">এই ফোনে সংরক্ষিত। শুধু আপনার জন্য।</string>
+    <string name="urge_streak_now">টানা %1$d বার</string>
+
+    <!-- ===== Buddy ===== -->
+    <string name="buddy_title">আপনার বৃত্ত</string>
+    <string name="buddy_empty_title">এখনো কোনো বন্ধু নেই</string>
+    <string name="buddy_empty_body">একজন বন্ধুর সাথে জোড়া লাগান, যাতে আনলক পিন অন্য কারো কাছে থাকে। দুই মিনিটের কাজ।</string>
+    <string name="buddy_pair_now">এখনই জোড়া লাগান</string>
+    <string name="buddy_show_code">আমার কোড দেখান</string>
+    <string name="buddy_scan_code">কোড স্ক্যান করুন</string>
+    <string name="buddy_streak_label">%1$d দিনের স্ট্রিক</string>
+    <string name="buddy_streak_none">স্ট্রিক শেয়ার করা হয়নি</string>
+    <string name="buddy_visibility_title">আপনার বন্ধু যা দেখতে পারে</string>
+    <string name="buddy_visibility_body">শুধু স্ট্রিকের সংখ্যা — আর তা-ও আপনি নিচে শেয়ারিং চালু করলে। আপনার অনুভূতি, তাড়নার হিসাব, নোট, পরিকল্পনা বা কোনো সাইট — কখনো না।</string>
+    <string name="buddy_share_toggle">বন্ধুদের সাথে স্ট্রিক শেয়ার করুন</string>
+    <string name="buddy_share_warning_on">শেয়ারিং চালু। বন্ধুরা শুধু সংখ্যাটা দেখবে, আর কিছু না।</string>
+    <string name="buddy_share_warning_off">শেয়ারিং বন্ধ। বন্ধুরা কোনো সংখ্যা দেখবে না।</string>
+    <string name="buddy_encourage_title">একটু উৎসাহ পাঠান</string>
+    <string name="buddy_encourage_hint">এক লাইনের কথা। শুধু ভালো কথা।</string>
+    <string name="buddy_encourage_send">পাঠান</string>
+    <string name="buddy_inbox_title">বন্ধুর কাছ থেকে</string>
+    <string name="buddy_inbox_empty">এখনো কিছু নেই। ঠিক আছে।</string>
+    <string name="buddy_pin_locked_note">লকের সেটিং বদলাতে বন্ধুর পিন লাগবে।</string>
+    <string name="buddy_call">কল</string>
+
+    <!-- ===== Lock / PIN gate ===== -->
+    <string name="lock_title">বন্ধুকে জিজ্ঞেস করুন</string>
+    <string name="lock_subtitle">বন্ধু যে পিন দিয়েছে সেটা টাইপ করুন। এই কাজটা আপনার সুরক্ষা বদলায়, তাই বন্ধুর দরকার।</string>
+    <string name="lock_pin_hint">বন্ধুর পিন</string>
+    <string name="lock_unlock">আনলক</string>
+    <string name="lock_denied">পিনটা ঠিক হলো না।</string>
+    <string name="lock_cooldown">অনেকবার চেষ্টা হয়েছে। %1$d সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="lock_no_pin">এখনো বন্ধুর পিন সেট হয়নি। আগে বন্ধুর সাথে সেটআপ শেষ করুন।</string>
+    <string name="lock_forgot_title">বন্ধু যদি ভুলে যায়</string>
+    <string name="lock_forgot_body">অ্যাপ পিনটা ফিরিয়ে দিতে পারে না — এটা শুধু একটা এলোমেলো ছাপ রাখে। ফেরার পথ হলো বন্ধুর উপস্থিতিতে আবার জোড়া লাগানো। এই ছোট্ট বাধাটাই মূল বিষয়।</string>
+    <string name="lock_after_action">একটিমাত্র কাজের জন্য আনলক হয়েছে। কাজ শেষেই লক ফিরে আসবে।</string>
+
+    <!-- ===== Protect tab ===== -->
+    <string name="protect_title">সুরক্ষা</string>
+    <string name="protect_dns_title">ফ্যামিলি DNS</string>
+    <string name="protect_dns_desc">প্রাপ্তবয়স্ক, জুয়া, ফিশিং আর ম্যালওয়্যার সাইট রিজলভ হওয়া বন্ধ করে — সব ব্রাউজার আর অ্যাপে।</string>
+    <string name="protect_dns_current">এখন: %1$s</string>
+    <string name="protect_dns_apply">সুরক্ষা চালু করুন</string>
+    <string name="protect_dns_manual">সিস্টেম নিজে থেকে বদলাতে দিল না। সেটিংস খুলে রিজলভারের নামটা বসান।</string>
+    <string name="protect_dns_open_settings">প্রাইভেট DNS সেটিংস খুলুন</string>
+    <string name="protect_dns_choose">রিজলভার</string>
+    <string name="protect_dns_change">রিজলভার বদলান</string>
+    <string name="protect_safesearch_title">SafeSearch আর রেস্ট্রিক্টেড মোড</string>
+    <string name="protect_safesearch_body">ফ্যামিলি রিজলভারগুলো গুগল, বিং আর ডাকডাকগোর জন্য SafeSearch, আর ইউটিউবে রেস্ট্রিক্টেড মোড চালু রাখে — সব ব্রাউজার আর অ্যাপে।</string>
+    <string name="protect_apps_title">অ্যাপ ব্লক করুন</string>
+    <string name="protect_apps_desc">ব্লক করার অ্যাপ বেছে নিন, দরকার হলে সময় দিয়ে (যেমন ব্রাউজার রাত ১১টা–সকাল ৬টা)।</string>
+    <string name="protect_apps_add">একটা অ্যাপ যোগ করুন</string>
+    <string name="protect_apps_none">এখনো কোনো অ্যাপ ব্লক নেই।</string>
+    <string name="protect_apps_window">%1$s–%2$s</string>
+    <string name="protect_apps_always">সারাদিন</string>
+    <string name="protect_domains_title">ওয়েবসাইট ব্লক করুন</string>
+    <string name="protect_domains_desc">ব্লক করার ডোমেইন যোগ করুন। ফ্যামিলি রিজলভার পরিচিত প্রাপ্তবয়স্ক ডোমেইন পুরো ফোনে ব্লক করে।</string>
+    <string name="protect_domains_hint">example.com</string>
+    <string name="protect_domains_add">ব্লক</string>
+    <string name="protect_domains_none">এখনো কোনো ডোমেইন নেই।</string>
+    <string name="protect_reels_title">রিলস আর শর্টসে বিরতি</string>
+    <string name="protect_reels_desc">রিলস বা শর্টস ফিড খুললে একটা শান্ত বিরতি-স্ক্রিন। বন্ধ করা যাবে — উদ্দেশ্য ফাঁদ নয়, বিরতিটাই।</string>
+    <string name="protect_bypass_title">VPN, টর আর প্রক্সি</string>
+    <string name="protect_bypass_desc">এগুলো DNS ফিল্টারিং এড়িয়ে যেতে পারে, তাই SafeCircle এগুলো খেয়াল রাখে আর সৎভাবে জানায় কখন একটা চালু আছে।</string>
+    <string name="protect_bypass_ok">কিছু পাওয়া যায়নি। ভালো।</string>
+    <string name="protect_bypass_vpn_active">এখন একটা VPN চালু আছে, তাই DNS ফিল্টারিং কাজ না-ও করতে পারে।</string>
+    <string name="protect_bypass_apps">%1$dটি বাইপাস অ্যাপ ইনস্টল আছে: %2$s</string>
+    <string name="protect_guardian_title">গার্ডিয়ান</string>
+    <string name="protect_guardian_desc">প্রতি মিনিটে চুপচাপ চেক: DNS, VPN, রিমাইন্ডার। ইন্টারনেট একদমই ব্যবহার করে না।</string>
+    <string name="protect_guardian_on">গার্ডিয়ান চলছে</string>
+    <string name="protect_guardian_off">গার্ডিয়ান বন্ধ</string>
+    <string name="protect_guardian_stop">গার্ডিয়ান বন্ধ করুন (বন্ধুর পিন)</string>
+    <string name="protect_guardian_start">গার্ডিয়ান চালু করুন</string>
+    <string name="protect_router_title">পুরো বাড়ি ঢেকে ফেলুন</string>
+    <string name="protect_router_desc">একবার রাউটারে ফ্যামিলি DNS বসান, তাহলে টিভি, ল্যাপটপ আর কনসোলও ঢেকে যাবে।</string>
+    <string name="protect_router_open">রাউটার গাইড খুলুন</string>
+    <string name="protect_change_needs_pin">সুরক্ষা বন্ধ করতে বন্ধুর পিন লাগবে।</string>
+
+    <!-- ===== Router guide ===== -->
+    <string name="router_title">রাউটার সেটআপ</string>
+    <string name="router_intro">এতে আপনার ওয়াই-ফাইয়ের সব ডিভাইস একসাথে ঢেকে যাবে: টিভি, ল্যাপটপ, কনসোল, আর যেসব ফোনে এখনো সেটআপ হয়নি।</string>
+    <string name="router_step_1">রাউটারের অ্যাডমিন পেজ খুলুন। সাধারণত 192.168.0.1 বা 192.168.1.1 — ঠিকানাটা রাউটারেই লেখা থাকে।</string>
+    <string name="router_step_2">লগইন করুন। ডিফল্ট ইউজারনেম আর পাসওয়ার্ডও রাউটারের স্টিকারে থাকে। সেখানেই পাসওয়ার্ড বদলে নিন।</string>
+    <string name="router_step_3">DNS সেটিংস খুঁজুন। Internet, WAN, DHCP বা LAN → DNS-এর নিচে দেখুন।</string>
+    <string name="router_step_4">দুটি DNS সার্ভারই 1.1.1.3 আর 1.0.0.3 করুন (ক্লাউডফ্লেয়ার ফর ফ্যামিলি) — বা আপনার প্রোভাইডারের দেওয়া ক্লিনব্রাউজিং ফ্যামিলি ঠিকানা।</string>
+    <string name="router_step_5">রাউটারে "Block external DNS" বা "Force DNS" থাকলে চালু করুন, যাতে ডিভাইস নিজের DNS ব্যবহার করতে না পারে।</string>
+    <string name="router_step_6">সেভ করে রাউটার রিস্টার্ট করুন। তারপর একটা ডিভাইসে দেখুন প্রাপ্তবয়স্ক সাইট খুলছে না।</string>
+    <string name="router_note">টিপ: DoT (DNS-over-TLS) সেট করার সুযোগ থাকলে family.cloudflare-dns.com বা family-filter-dns.cleanbrowsing.org ব্যবহার করুন, তাহলে লুকআপও এনক্রিপ্টেড হবে।</string>
+
+    <!-- ===== More / settings ===== -->
+    <string name="more_title">আরও</string>
+    <string name="more_language">ভাষা</string>
+    <string name="more_coach_title">কোচ রিমাইন্ডার</string>
+    <string name="more_coach_desc">আপনার সাধারণ সময়ের আগে একটা মৃদু রিমাইন্ডার। শুধু ফোনের ভেতরে।</string>
+    <string name="more_smart_nudges">স্মার্ট নাজ</string>
+    <string name="more_smart_nudges_desc">রাত-জাগা আর দীর্ঘ বিরতির রিমাইন্ডার, এই ফোনেই হিসাব হয়।</string>
+    <string name="more_plan">আপনার যখন–তখন পরিকল্পনা</string>
+    <string name="more_values">আপনার কারণ (গোপন)</string>
+    <string name="more_values_hint">আপনার নিজের কথা। কোচ এটা ব্যবহার করে, আর কেউ কখনো দেখে না।</string>
+    <string name="more_export">বৃত্তের সেটিংস রপ্তানি</string>
+    <string name="more_export_desc">একটা QR কোড দেখান, অন্য ফোন স্ক্যান করে আপনার নিয়ম দিয়ে শুরু করতে পারবে।</string>
+    <string name="more_import">বৃত্তের সেটিংস আমদানি</string>
+    <string name="more_import_desc">অন্য বৃত্তের কোড স্ক্যান বা পেস্ট করুন।</string>
+    <string name="more_export_include_pin">লকটাও রাখুন (পিনের ছাপ)</string>
+    <string name="more_export_pin_warning">এই কোড যে স্ক্যান করবে সে নতুন ফোনে আপনার লক চালু রাখতে পারবে। এতে শুধু এলোমেলো ছাপ থাকে, আসল পিন নয়।</string>
+    <string name="more_privacy">গোপনীয়তা, সহজ ভাষায়</string>
+    <string name="more_privacy_body">SafeCircle-এর ইন্টারনেট অনুমতি নেই। কোনো অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, অ্যানালিটিক্স নেই, ক্র্যাশ রিপোর্টও নেই। আপনার তাড়নার হিসাব, নোট, পরিকল্পনা, অনুশীলন আর কোচের ডেটা এই অ্যাপের ব্যক্তিগত স্টোরেজে থাকে, কখনো আপলোড হয় না। এই ফোন ছেড়ে শুধু আপনার স্ট্রিকের সংখ্যাটাই যায়, আর তা-ও আপনি শেয়ারিং চালু করলে।</string>
+    <string name="more_about">SafeCircle সম্পর্কে</string>
+    <string name="more_version">সংস্করণ %1$s</string>
+    <string name="more_license">বিনামূল্যে আর ওপেন সোর্স, MIT লাইসেন্স। কোনো সাবস্ক্রিপশন নেই। এই প্রকল্পে টাকাপয়সার জায়গা নেই।</string>
+    <string name="more_source">সোর্স কোড</string>
+    <string name="more_erase_title">আমার গোপন ডেটা মুছুন</string>
+    <string name="more_erase_desc">এই ফোন থেকে আপনার তাড়নার হিসাব, নোট, অনুশীলন আর পরিকল্পনা মুছে ফেলে। ফেরানো যাবে না।</string>
+    <string name="more_erase_confirm">আমার লেখা সব মুছে ফেলবেন?</string>
+    <string name="more_erase_done">মুছে ফেলা হয়েছে।</string>
+    <string name="more_pin_section">লক</string>
+    <string name="more_pin_note">আনলক পিন আপনার বন্ধুর কাছে। এই অ্যাপে সেটা দেখার বা বদলানোর কোনো উপায় নেই।</string>
+
+    <!-- ===== QR ===== -->
+    <string name="qr_title">কোড স্ক্যান করুন</string>
+    <string name="qr_align">ক্যামেরা QR কোডের দিকে ধরুন</string>
+    <string name="qr_permission_needed">কোড পড়তে SafeCircle-এর ক্যামেরা লাগবে। শুধু এই স্ক্রিন খোলা থাকার সময় ব্যবহার হয়।</string>
+    <string name="qr_grant">ক্যামেরা অনুমতি দিন</string>
+    <string name="qr_paste_title">অথবা কোডটা পেস্ট করুন</string>
+    <string name="qr_paste_hint">safecircle://…</string>
+    <string name="qr_paste_use">এই কোড ব্যবহার করুন</string>
+    <string name="qr_invalid">কোডটা পড়া গেল না। দেখে আবার চেষ্টা করুন।</string>
+    <string name="qr_show_title">আপনার কোড</string>
+    <string name="qr_show_body">বন্ধুকে SafeCircle দিয়ে এটা স্ক্যান করতে বলুন। ভেতরে কোনো গোপন তথ্য নেই।</string>
+
+    <!-- ===== Notifications ===== -->
+    <string name="channel_guardian">সুরক্ষার অবস্থা</string>
+    <string name="channel_guardian_desc">সুরক্ষা সম্পর্কে চুপচাপ এক লাইন। কোনো ব্যাজ নেই।</string>
+    <string name="channel_nudge">কোচ রিমাইন্ডার</string>
+    <string name="channel_nudge_desc">সাধারণ সময়ের আগে মৃদু রিমাইন্ডার।</string>
+    <string name="channel_buddy">আপনার বন্ধু</string>
+    <string name="channel_buddy_desc">বৃত্তের মানুষের উৎসাহ।</string>
+    <string name="guard_running_title">SafeCircle এই ফোন পাহারা দিচ্ছে</string>
+    <string name="guard_running_text">শুধু ফোনের ভেতরের চেক। ইন্টারনেট ব্যবহার নেই।</string>
+    <string name="guard_ok_title">সুরক্ষিত — %1$s</string>
+    <string name="guard_ok_text">ফ্যামিলি DNS চালু। SafeSearch আর রেস্ট্রিক্টেড মোড বলবৎ।</string>
+    <string name="guard_off_title">সুরক্ষা বন্ধ</string>
+    <string name="guard_off_text">প্রাইভেট DNS ফ্যামিলি রিজলভারে নেই। ট্যাপ করে ঠিক করুন — এক ট্যাপ।</string>
+    <string name="guard_dns_changed_title">DNS বদলানো হয়েছে</string>
+    <string name="guard_dns_changed_text">প্রাইভেট DNS এখন ফ্যামিলি রিজলভারের বদলে %1$s-এ গেছে। পরিকল্পনা না থাকলে বন্ধুকে জিজ্ঞেস করুন।</string>
+    <string name="guard_bypass_title">বাইপাস সম্ভব</string>
+    <string name="guard_bypass_text">একটা VPN বা প্রক্সি চালু, তাই DNS ফিল্টারিং কাজ না-ও করতে পারে। ট্যাপ করে দেখুন।</string>
+    <string name="notif_protection_removed_title">আনইনস্টল সুরক্ষা বন্ধ হয়েছে</string>
+    <string name="notif_protection_removed_text">অ্যান্ড্রয়েড জানাচ্ছে ডিভাইস-অ্যাডমিন সুরক্ষা আর চালু নেই। আবার চালু করতে SafeCircle খুলুন, আর বন্ধুকে জানান।</string>
+    <string name="nudge_late_title">খোঁজ নিচ্ছি</string>
+    <string name="nudge_idle_title">এখনো আছি</string>
+    <string name="admin_enabled_toast">আনইনস্টল সুরক্ষা চালু। এখন বন্ধ করতে বন্ধুর দরকার।</string>
+    <string name="admin_disable_warning">SafeCircle-এর আনলক পিন আপনার বন্ধুর কাছে। এটা বন্ধ করলে আনইনস্টল সুরক্ষা চলে যাবে।</string>
+
+    <!-- ===== Reels pause overlay ===== -->
+    <string name="reels_pause_title">থামুন। আপনি স্ক্রলে আছেন।</string>
+    <string name="reels_pause_body">কিছুই ভুল হচ্ছে না। এটা শুধু কাঁধে একটা হালকা টোকা: এটাই কি এখন করার কথা ছিল?</string>
+    <string name="reels_pause_ok">এখানেই শেষ</string>
+    <string name="reels_pause_plan">আমার পরিকল্পনায় নিয়ে চলুন</string>
+
+    <!-- ===== Accessibility disclosure ===== -->
+    <string name="shield_title">বিরতি-স্ক্রিন চালু করার আগে</string>
+    <string name="shield_body">SafeCircle অ্যান্ড্রয়েডের অ্যাক্সেসিবিলিটি সার্ভিস শুধু একটা ছোট কাজে ব্যবহার করে: বুঝতে পারে ইনস্টাগ্রাম, ফেসবুক বা ইউটিউবে রিলস/শর্টস চলছে, আর একটা বিরতি-স্ক্রিন দেখায়।</string>
+    <string name="shield_what_it_reads">এটা পড়ে: শুধু কোন অ্যাপ সামনে আছে, আর পর্দার উপাদানের নাম (যেমন "reels_viewer")।</string>
+    <string name="shield_what_it_never_reads">এটা কখনো পড়ে না: মেসেজ, কমেন্ট, পাসওয়ার্ড, আপনার টাইপিং, ছবি বা কোনো লেখা।</string>
+    <string name="shield_what_it_stores">এটা সংরক্ষণ করে: কিছুই না। কোনো হিসাব রাখা হয় না।</string>
+    <string name="shield_agree">বুঝেছি — চালু করুন</string>
+
+    <!-- ===== Widget ===== -->
+    <string name="widget_urge">তাড়না লাগছে</string>
+    <string name="widget_urge_bn">তাড়না লাগছে</string>
+    <string name="widget_description">তাড়নার মুহূর্তের জন্য একটা বড় ট্যাপ।</string>
+
+    <!-- ===== Misc ===== -->
+    <string name="error_generic">কিছু একটা ভুল হয়েছে। কিছুই সংরক্ষণ হয়নি।</string>
+    <string name="saved">সংরক্ষিত</string>
+    <string name="confirm">নিশ্চিত করুন</string>
+    <string name="delete">মুছুন</string>
+    <string name="add">যোগ করুন</string>
+    <string name="app_widget_tap">খুলতে ট্যাপ করুন</string>
+    <string name="cd_shield">ঢাল আইকন</string>
+    <string name="cd_qr">QR কোড</string>
+    <string name="buddy_call">কল / মেসেজ</string>
+    <string name="buddy_call_no_number">এখনো বন্ধুর নম্বর সংরক্ষিত নেই। একটা মেসেজ খুলে এক লাইন লিখতে পারেন — কিছু বোঝাতে হবে না।</string>
+    <string name="buddy_call_save_number">নম্বর সংরক্ষণ</string>
+    <string name="buddy_call_default_message">এই — একটু কঠিন সময় যাচ্ছে। এক মিনিট কথা বলা যাবে?</string>
+    <string name="buddy_number_title">বন্ধুর ফোন নম্বর</string>
+    <string name="buddy_number_body">শুধু এই ফোনে সংরক্ষিত থাকে। SafeCircle আপনার কনট্যাক্ট পড়ে না, নিজে থেকে কিছু পাঠায়ও না।</string>
+    <string name="buddy_number_hint">+৮৮০১…</string>
+    <string name="more_import_done">“%2$s” থেকে %1$dটি ডোমেইন আমদানি হয়েছে।</string>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Main shell: a single-activity host with four destinations and a big centre "urge" action.
+  The bottom bar is deliberately tall; at 2am you should not have to aim.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="84dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:background="@color/sc_surface"
+        android:elevation="8dp"
+        android:paddingHorizontal="6dp">
+
+        <LinearLayout
+            android:id="@+id/navHome"
+            style="@style/NavItem"
+            android:layout_weight="1">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_home" />
+            <TextView style="@style/NavLabel" android:text="@string/nav_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navProtect"
+            style="@style/NavItem"
+            android:layout_weight="1">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_shield" />
+            <TextView style="@style/NavLabel" android:text="@string/nav_protect" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navUrge"
+            style="@style/NavItem"
+            android:layout_weight="1.2">
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_urge"
+                android:tint="@color/sc_primary"
+                android:contentDescription="@null" />
+            <TextView
+                style="@style/NavLabel"
+                android:text="@string/nav_urge"
+                android:textColor="@color/sc_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navBuddy"
+            style="@style/NavItem"
+            android:layout_weight="1">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_buddy" />
+            <TextView style="@style/NavLabel" android:text="@string/nav_buddy" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navMore"
+            style="@style/NavItem"
+            android:layout_weight="1">
+            <ImageView style="@style/NavIcon" android:src="@drawable/ic_more" />
+            <TextView style="@style/NavLabel" android:text="@string/nav_more" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

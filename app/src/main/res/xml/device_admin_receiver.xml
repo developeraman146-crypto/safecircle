@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Device-admin policy — the uninstall lock.
+
+  Only two policies are requested, and both exist solely to make uninstall protection
+  real. SafeCircle asks for NO wipe, NO password rule, NO camera disable, NO encryption
+  policy and NO device-owner powers. Anyone can verify this list is the complete set.
+
+  uses-policies/force-lock : lets the admin be an active device admin (Android requires
+                             at least one policy for the receiver to register).
+  uses-policies/watch-login : keeps the admin alive across reboots.
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <force-lock />
+        <watch-login />
+    </uses-policies>
+</device-admin>

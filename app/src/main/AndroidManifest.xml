@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SafeCircle Android manifest.
+
+  Permission audit (read this together with docs/PRIVACY.md):
+
+    INTERNET                — NOT requested. The app cannot phone home even by accident.
+    ACCESS_NETWORK_STATE    — read-only; used to notice when Private DNS is unreachable.
+    FOREGROUND_SERVICE      — keeps the protection monitor alive.
+    FOREGROUND_SERVICE_SPECIAL_USE — Android 14 foreground-service typing for the monitor.
+    POST_NOTIFICATIONS      — Android 13+ permission for the guardian notifications.
+    RECEIVE_BOOT_COMPLETED  — re-arm protection after a reboot.
+    QUERY_ALL_PACKAGES      — detect VPN/Tor/proxy apps (required for the bypass blocker).
+                             Used locally only; no package list is ever transmitted.
+    SYSTEM_ALERT_WINDOW     — the Reels/Shorts blocker overlay.
+    REQUEST_IGNORE_BATTERY_OPTIMIZATIONS — so the guardian is not killed by the OS.
+
+    CAMERA                  — Android 6+ refuses to let an app open the camera without it,
+                             even for an in-app preview, so the QR scanner needs it.
+                             Requested at runtime, ONLY while the buddy-pairing or
+                             circle-import scanner screen is open.
+
+  Deliberately absent: INTERNET, READ_SMS, READ_CONTACTS, ACCESS_FINE_LOCATION,
+  READ_CALL_LOG, READ_MEDIA_*, RECORD_AUDIO. No internet permission means no network
+  request of any kind can be made by this app — that is the strongest possible proof
+  that the privacy claims hold.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <application
+        android:name=".SafeCircleApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SafeCircle"
+        tools:targetApi="35">
+
+        <!-- Launcher -->
+        <activity
+            android:name=".ui.OnboardingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.UrgeMomentActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SafeCircle.Urge" />
+
+        <activity
+            android:name=".ui.ScannerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ui.ShieldConsentActivity"
+            android:exported="false"
+            android:label="@string/shield_title" />
+
+        <activity
+            android:name=".ui.RouterGuideActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <!-- Device admin: uninstall protection -->
+        <receiver
+            android:name=".security.SafeCircleDeviceAdmin"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_receiver" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Reels/Shorts blocker -->
+        <service
+            android:name=".security.ShieldAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Protection monitor (DNS change / VPN detection / smart nudges) -->
+        <service
+            android:name=".security.GuardianService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="On-device safety guard: watches Private DNS setting and bypass apps. No network use." />
+        </service>
+
+        <!-- Re-arms protection and schedules nudges after reboot -->
+        <receiver
+            android:name=".core.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".coach.CoachNudgeReceiver"
+            android:exported="false" />
+
+        <!-- Home-screen widget: the one big "I have an urge" tap target -->
+        <receiver
+            android:name=".core.UrgeWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/urge_widget_info" />
+        </receiver>
+
+    </application>
+</manifest>

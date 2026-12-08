@@ -1,0 +1,58 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Gradle
+.gradle/
+build/
+!docs/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Android
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+keystore.properties
+release/
+debug/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit any of these
+*.pem
+*.key
+.env
+.env.*
+secrets.properties
+
+# Model weights — SafeCircle does NOT bundle the AI model.
+# Users download the GGUF themselves; see docs/AI_COACH.md.
+models/
+*.gguf
+*.bin
+*.onnx
+
+# Tooling scratch space
+/tmp/
+/tools/harness/out/

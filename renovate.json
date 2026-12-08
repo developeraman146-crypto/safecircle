@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "SafeCircle pins all versions for reproducible builds. Renovate keeps pins fresh without ever introducing dynamic versions.",
+  "extends": ["config:base"],
+  "rangeStrategy": "pin",
+  "dependencyDashboard": false,
+  "packageRules": [
+    {
+      "description": "AndroidX / AGP / Kotlin bumps are reviewed by a maintainer, never auto-merged, because each bump changes the shipped bytecode.",
+      "matchPackagePatterns": ["*"],
+      "automerge": false
+    }
+  ]
+}

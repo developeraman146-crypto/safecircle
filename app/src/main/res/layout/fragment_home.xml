@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home. One screen, top to bottom, in the order a person's eyes move at 2am:
+    1. a calm greeting
+    2. the one huge "I have an urge" button
+    3. the streak (a quiet number, not a scoreboard)
+    4. today's 30-second exercise
+    5. the when-then plan and the coach's note
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Title"
+            android:text="@string/home_greeting_anon" />
+
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+            android:text="@string/app_tagline" />
+
+        <!-- The one big thing. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUrge"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_huge"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/home_urge_cta"
+            android:textSize="21sp"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:backgroundTint="@null"
+            android:background="@drawable/bg_urge_button"
+            android:textColor="@color/sc_on_primary"
+            app:cornerRadius="28dp" />
+
+        <!-- Streak -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_round_card"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvStreak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="72dp"
+                android:textSize="@dimen/streak_number"
+                android:textStyle="bold"
+                android:textColor="@color/sc_primary"
+                android:gravity="center"
+                android:text="0" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_m"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+                    android:text="@string/home_streak_label" />
+
+                <TextView
+                    android:id="@+id/tvStreakUnit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+                    android:text="@string/home_streak_unit" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+                    android:text="@string/home_streak_shared_note" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Daily micro-exercise -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:orientation="vertical"
+            android:background="@drawable/bg_round_card"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+                android:text="@string/home_exercise_title" />
+
+            <TextView
+                android:id="@+id/tvExercise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Body" />
+
+            <TextView
+                android:id="@+id/tvExerciseBn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Bengali"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExerciseDone"
+                style="@style/Widget.SafeCircle.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/home_exercise_mark" />
+
+            <TextView
+                android:id="@+id/tvExerciseDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:visibility="gone"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Body"
+                android:textColor="@color/sc_sage"
+                android:text="@string/home_exercise_done" />
+        </LinearLayout>
+
+        <!-- When-then plan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:orientation="vertical"
+            android:background="@drawable/bg_round_card"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+                android:text="@string/home_plan_title" />
+
+            <TextView
+                android:id="@+id/tvPlan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Body" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditPlan"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/home_plan_edit" />
+        </LinearLayout>
+
+        <!-- Coach note -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:orientation="vertical"
+            android:background="@drawable/bg_round_card"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_m"
+                    android:layout_height="@dimen/icon_m"
+                    android:src="@drawable/ic_coach"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+                    android:text="@string/home_coach_title" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvCoach"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:textAppearance="@style/TextAppearance.SafeCircle.Body"
+                android:text="@string/home_coach_empty" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCallBuddy"
+            style="@style/Widget.SafeCircle.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_m"
+            android:layout_marginBottom="@dimen/space_xl"
+            android:text="@string/home_call_buddy" />
+    </LinearLayout>
+</ScrollView>
