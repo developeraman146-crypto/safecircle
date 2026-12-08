@@ -69,7 +69,24 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Unit tests
-        run: ./gradlew test --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew test --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-test.log
+
+      # If Gradle fails, the log lives on a host some people cannot reach (and some
+      # networks block). Republish the compiler errors as annotations so the failure is
+      # readable from the Checks tab.
+      - name: Summarise build errors
+        if: failure()
+        run: |
+          set -euo pipefail
+          echo "### Build errors" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^e: |error:|What went wrong|^\* What went wrong|Could not resolve|Unresolved reference|Execution failed" /tmp/gradle-test.log \
+            | head -n 40 >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^e: |error:|What went wrong|Could not resolve|Unresolved reference" /tmp/gradle-test.log \
+            | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done || true
 
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --no-daemon --stacktrace
