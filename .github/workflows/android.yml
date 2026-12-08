@@ -2,11 +2,12 @@
 # No secrets, no signing, no network beyond the pinned Maven/Gradle dependencies.
 name: Android CI
 
+# Run on every branch push and every PR. A contribution branch should get the same
+# green/red signal as main before it is merged.
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
