@@ -341,7 +341,7 @@
     <string name="streak_share_explain">This QR contains one number: your current streak. Nothing else — no feelings, no sites, no notes. Show it to your buddy, or send it in your group chat.</string>
     <string name="streak_share_off">Streak sharing is off. Turn it on first, or this code would be a lie.</string>
     <string name="streak_share_btn">Share my streak (QR)</string>
-    <string name="streak_receive_btn">Scan a buddy's streak</string>
+    <string name="streak_receive_btn">Scan a buddy\'s streak</string>
     <string name="streak_received">Saved: %1$d-day streak from your buddy.</string>
     <string name="streak_received_stale">That share is old. Ask your buddy for a fresh one — streaks change.</string>
     <string name="streak_received_wrong_circle">That streak is from a different circle.</string>
