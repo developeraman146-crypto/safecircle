@@ -2,7 +2,6 @@ package com.safecircle.circle
 
 import com.safecircle.core.Ids
 import com.safecircle.data.PayloadCheck
-import android.util.Base64
 
 /**
  * Streak handoff — the *only* thing that ever crosses between two phones on a normal day.
@@ -47,14 +46,14 @@ object StreakShare {
             .putString("d", p.day)
             .putString("k", check(p.circleId, p.memberId, p.streak, p.day))
             .build()
-        return "$SCHEME://streak/" + Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP)
+        return "$SCHEME://streak/" + B64.encode(json)
     }
 
     fun decode(raw: String): StreakPayload? = runCatching {
         val prefix = "$SCHEME://streak/"
         if (!raw.startsWith(prefix)) return null
         val body = raw.substring(prefix.length)
-        val json = Json.parseObject(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP))) ?: return null
+        val json = Json.parseObject(B64.decode(body) ?: return null) ?: return null
         if (json.optInt("v") != 1 || json.optString("t") != "streak") return null
         val circleId = json.requiredString("c") ?: return null
         val memberId = json.requiredString("m") ?: return null

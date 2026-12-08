@@ -1,6 +1,5 @@
 package com.safecircle.circle
 
-import android.util.Base64
 import com.safecircle.core.CircleSettingsPayload
 import com.safecircle.core.Ids
 import com.safecircle.core.PairingPayload
@@ -49,7 +48,7 @@ object Pairing {
 
     fun decodePairing(raw: String): PairingPayload? = runCatching {
         val body = payloadBody(raw, "pair") ?: return null
-        val json = Json.parseObject(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP))) ?: return null
+        val json = Json.parseObject(B64.decode(body) ?: return null) ?: return null
         if (json.optInt("v") != 1 || json.optString("t") != "pair") return null
         val circleId = json.requiredString("c") ?: return null
         val memberId = json.requiredString("m") ?: return null
@@ -104,7 +103,7 @@ object Pairing {
 
     fun decodeSettings(raw: String): CircleSettingsPayload? = runCatching {
         val body = payloadBody(raw, "settings") ?: return null
-        val json = Json.parseObject(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP))) ?: return null
+        val json = Json.parseObject(B64.decode(body) ?: return null) ?: return null
         if (json.optInt("v") != 1 || json.optString("t") != "settings") return null
         val hasPin = !json.optString("ph").isNullOrEmpty()
         CircleSettingsPayload(
@@ -123,8 +122,7 @@ object Pairing {
         )
     }.getOrNull()
 
-    private fun base64(s: String): String =
-        Base64.encodeToString(s.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+    private fun base64(s: String): String = B64.encode(s)
 
     private fun payloadBody(raw: String, kind: String): String? {
         val trimmed = raw.trim()
