@@ -15,9 +15,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `docs/AI_COACH.md` for the exact llama.cpp JNI surface a contributor needs to implement.
 - Optional spoken coach voice (Phase 3b) using Android `TextToSpeech` (on-device, no network).
 
-## [5.0.0] - 2025-12-08
+## [5.0.0] - 2026-12-08
 
 First public release — V5. Everything below is implemented and runs fully on-device.
+
+**Verified on a clean machine**, not just locally: GitHub Actions builds this tag from scratch on
+a fresh runner with an empty Gradle cache, runs all 86 unit tests, assembles the debug APK, and
+asserts that the APK does **not** request `INTERNET`. See
+[`.github/workflows/android.yml`](.github/workflows/android.yml). Building it was not enough —
+the build is green where nobody has a warm cache.
+
+### Fixed — found by the first clean-machine build
+
+None of these were visible in the development sandbox, which compiles Kotlin against
+hand-written platform stubs. The first real Gradle run surfaced all of them, which is exactly
+what a public build is for.
+
+- Duplicate `buddy_call` string in both locales — rejected by `aapt2` (`Found item String/… more
+  than one time`). Renamed the dialog action to `buddy_call_choice`.
+- Unescaped apostrophe in `streak_receive_btn` broke resource compilation. Found by running a
+  real `aapt2` over every resource file; [`tools/check_resources.sh`](tools/check_resources.sh)
+  now does this locally.
+- `const val ITEM_HOME = R.id.navHome` — `R.id` values are not compile-time constants, so these
+  are now `@JvmField val`.
+- `BuildConfig.VERSION_NAME` was read without `buildConfig = true` (AGP 8 stopped generating it
+  by default).
+- QR payload code depended on `org.json` and `android.util.Base64`, both of which are **stubs**
+  in JVM unit tests that throw `not mocked`. Replaced with an in-repo JSON reader
+  (`circle/Json.kt`, ~120 lines, no dependency) and `java.util.Base64` (`circle/B64.kt`), so the
+  tamper checks are actually exercised on CI.
+
+### Security — found while auditing the implementation
+
+- **The buddy unlock was not bound to an action.** `PinGate` only checked "is there a fresh
+  unlock", so one PIN entry (e.g. to stop the guardian) authorised *any* protected action for
+  three minutes — and the Protect screen reused its own unlocked flag. `unlock(pin, forAction)`
+  now records the action, `isUnlockedFor(action)` is the only accepted check, and
+  `withBuddyUnlock` **consumes** the unlock. A PIN entered for one lock cannot open another.
+  `GateFlowTest` asserts this directly.
+- **One gate, not one per screen.** Each screen built its own `PinGate`, so the lock screen's
+  unlock was invisible to the screen that requested it (the flow dead-ended). `PinGateProvider`
+  now owns the single process-wide instance, restored from the persisted rate limiter on first
+  use.
+- **`RESULT_OK` is not authorisation.** The caller re-verifies with the gate before acting.
+- **Changing to a *different* resolver** while protection is active now requires the buddy PIN
+  (`DnsEnforcer.changeProtection`). One-tap repair (turning protection back **on**) stays
+  frictionless, because making the phone safer must never need a PIN.
 
 ### Added — V5 · A: Open-source public project
 - `LICENSE` (MIT), `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`.
@@ -30,8 +73,9 @@ First public release — V5. Everything below is implemented and runs fully on-d
 ### Added — V5 · B: On-device AI coach ("Jarvis for recovery")
 - `CoachEngine` — pattern learning over the local urge log only: typical urge hour windows,
   trigger→outcome associations, and which interventions actually helped.
-- Pre-urge nudge (`CoachNudgeWorker` + `AlarmScheduler`) scheduled *before* the user's usual
-  window, driven by the user's own when-then plan and their own stated values.
+- Pre-urge nudge (`CoachScheduler` + `CoachNudgeReceiver`, a `BroadcastReceiver` alarm —
+  no WorkManager, no Play Services) scheduled *before* the user's usual window, driven by
+  the user's own when-then plan and their own stated values.
 - In-the-moment coaching script (`CoachScript`) that walks the user through their plan
   step-by-step in simple **Bengali + English**, calm and non-judgmental.
 - Post-urge learning: "I did it" / "It passed" / "I slipped" feedback updates the model.

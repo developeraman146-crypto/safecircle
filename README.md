@@ -10,7 +10,8 @@ It has **no account, no ads, no analytics, no subscription, and no network permi
 The app cannot send anything off your phone — not because it promises not to, but because Android
 won't let it.
 
-[![Unit tests](https://img.shields.io/badge/tests-48%20passing-brightgreen)](#how-to-test)
+[![Android CI](https://github.com/developeraman146-crypto/safecircle/actions/workflows/android.yml/badge.svg)](https://github.com/developeraman146-crypto/safecircle/actions/workflows/android.yml)
+[![Unit tests](https://img.shields.io/badge/tests-86%20passing-brightgreen)](#how-to-test)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![minSdk 26](https://img.shields.io/badge/minSdk-26%20(Android%208.0)-green)](#how-to-build-from-source)
 
@@ -269,9 +270,14 @@ build: [docs/BUILD_FROM_SOURCE.md](docs/BUILD_FROM_SOURCE.md).
 ## How to test
 
 ```bash
-./gradlew test          # 77 JVM unit tests, no device needed
-./gradlew assembleDebug # full app compile
+./gradlew test          # 86 JVM unit tests, no device needed
+./gradlew assembleDebug # full app compile → app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Both commands run on every push in GitHub Actions
+([`.github/workflows/android.yml`](.github/workflows/android.yml)), on a clean machine with an
+empty Gradle cache. The workflow also **fails the build if the APK ever requests `INTERNET`**,
+so the central privacy claim is enforced by CI, not by review alone.
 
 What the tests actually prove:
 
@@ -287,6 +293,7 @@ What the tests actually prove:
 | `GateFlowTest` | The core rule as ten executable promises: no PIN, no action; unlock expires exactly at the TTL; **an unlock granted for one action cannot perform another**; single use; cooldown persists; zero or negative edge cases. |
 | `WebShieldTest` | Exact hosts and subdomains blocked; **look-alikes (`notexample.com`, `example.com.evil.net`) are not**; SafeSearch parameters forced without duplication. |
 | `StreakShareTest` | A share contains only version, circle, member, integer, day; forging the number, the day or the circle invalidates it; stale shares are refused. |
+| `JsonTest` | The in-repo JSON reader used for QR payloads: escapes round-trip, and **fifteen** malformed or out-of-format inputs are rejected rather than guessed at. |
 
 Manual test checklist for a real device (including "try to defeat the lock" steps):
 [docs/TESTING.md](docs/TESTING.md).
