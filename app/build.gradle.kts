@@ -20,8 +20,8 @@ android {
         applicationId = "com.safecircle"
         minSdk = 26            // Android 8.0
         targetSdk = 35
-        versionCode = 5_00_00 // v5.00.00
-        versionName = "5.0.0"
+        versionCode = 5_00_01 // v5.00.01
+        versionName = "5.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

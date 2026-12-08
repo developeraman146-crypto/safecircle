@@ -15,6 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `docs/AI_COACH.md` for the exact llama.cpp JNI surface a contributor needs to implement.
 - Optional spoken coach voice (Phase 3b) using Android `TextToSpeech` (on-device, no network).
 
+## [5.0.1] - 2026-12-08
+
+Small Protect-tab fixes from real use on a phone.
+
+### Fixed
+- The app picker listed every installed package, including system internals with no launcher icon (Android System, overlay packages, the navigation bar). It now lists only apps that can actually be opened — YouTube, Chrome and Instagram stay visible; the unopenable internals are gone.
+- The block-time picker offered presets only. A "Custom…" option now opens two 24-hour time pickers (start, then end); windows may still wrap midnight, like the presets.
+- When the system refuses the one-tap DNS change, the user had to type the resolver hostname into Settings by hand with no way to copy it. A "Copy hostname" button now sits on the DNS card. Copying alone changes nothing, so it needs no buddy PIN.
+
 ## [5.0.0] - 2026-12-08
 
 First public release — V5. Everything below is implemented and runs fully on-device.
