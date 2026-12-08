@@ -2,7 +2,6 @@ package com.safecircle.circle
 
 import com.safecircle.core.Ids
 import com.safecircle.data.PayloadCheck
-import org.json.JSONObject
 import android.util.Base64
 
 /**
@@ -39,28 +38,28 @@ object StreakShare {
     const val MAX_AGE_DAYS = 3L
 
     fun encode(p: StreakPayload): String {
-        val json = JSONObject().apply {
-            put("v", p.v)
-            put("t", "streak")
-            put("c", p.circleId)
-            put("m", p.memberId)
-            put("s", p.streak)
-            put("d", p.day)
-            put("k", check(p.circleId, p.memberId, p.streak, p.day))
-        }
-        return "$SCHEME://streak/" + Base64.encodeToString(json.toString().toByteArray(), Base64.URL_SAFE or Base64.NO_WRAP)
+        val json = Json.Writer()
+            .putInt("v", p.v)
+            .putString("t", "streak")
+            .putString("c", p.circleId)
+            .putString("m", p.memberId)
+            .putInt("s", p.streak)
+            .putString("d", p.day)
+            .putString("k", check(p.circleId, p.memberId, p.streak, p.day))
+            .build()
+        return "$SCHEME://streak/" + Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.URL_SAFE or Base64.NO_WRAP)
     }
 
     fun decode(raw: String): StreakPayload? = runCatching {
         val prefix = "$SCHEME://streak/"
         if (!raw.startsWith(prefix)) return null
         val body = raw.substring(prefix.length)
-        val json = JSONObject(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP)))
+        val json = Json.parseObject(String(Base64.decode(body, Base64.URL_SAFE or Base64.NO_WRAP))) ?: return null
         if (json.optInt("v") != 1 || json.optString("t") != "streak") return null
-        val circleId = json.getString("c")
-        val memberId = json.getString("m")
-        val streak = json.getInt("s")
-        val day = json.getString("d")
+        val circleId = json.requiredString("c") ?: return null
+        val memberId = json.requiredString("m") ?: return null
+        val streak = json.requiredInt("s") ?: return null
+        val day = json.requiredString("d") ?: return null
         if (json.optString("k") != check(circleId, memberId, streak, day)) return null
         if (streak < 0) return null
         if (!isRecent(day)) return null

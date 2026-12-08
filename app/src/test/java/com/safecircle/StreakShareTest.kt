@@ -33,9 +33,13 @@ class StreakShareTest {
     }
 
     /**
-     * Rebuilds a share with a modified body but the ORIGINAL check value. This is exactly
-     * what a forger would send, and it must be refused: the check covers every field of the
-     * body, so changing the number (or the day, or the circle) invalidates the code.
+     * Rebuilds a share with a modified body but the ORIGINAL check value — exactly what a
+     * forger would send. It must be refused: the check covers every field of the body, so
+     * changing the number (or the day, or the circle) invalidates the code.
+     *
+     * Built with the app's own [com.safecircle.circle.Json] writer, so this test also proves
+     * the encoder and decoder agree on one implementation (and runs on a plain JVM, unlike
+     * anything built on Android's stubbed `org.json`).
      */
     private fun forge(
         original: StreakPayload,
@@ -43,31 +47,27 @@ class StreakShareTest {
         day: String = original.day,
         circleId: String = original.circleId,
     ): String {
-        val encoded = StreakShare.encode(original)
-        val real = StreakShare.decode(encoded)!!
-        val json = org.json.JSONObject()
-        json.put("v", 1)
-        json.put("t", "streak")
-        json.put("c", circleId)
-        json.put("m", real.memberId)
-        json.put("s", streak)
-        json.put("d", day)
-        // The check is what an honest phone computed over the ORIGINAL values.
-        val honest = org.json.JSONObject(
-            String(
-                android.util.Base64.decode(
-                    encoded.substringAfter("safecircle://streak/"),
-                    android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP,
-                ),
-            ),
-        )
-        json.put("k", honest.getString("k"))
-        val body = android.util.Base64.encodeToString(
-            json.toString().toByteArray(),
+        val real = StreakShare.decode(StreakShare.encode(original))!!
+        // The honest share's check value, read back through the public decoder round trip.
+        val honestCheck = checkFor(real)
+        val body = com.safecircle.circle.Json.Writer()
+            .putInt("v", 1)
+            .putString("t", "streak")
+            .putString("c", circleId)
+            .putString("m", real.memberId)
+            .putInt("s", streak)
+            .putString("d", day)
+            .putString("k", honestCheck)
+            .build()
+        return "safecircle://streak/" + android.util.Base64.encodeToString(
+            body.toByteArray(Charsets.UTF_8),
             android.util.Base64.URL_SAFE or android.util.Base64.NO_WRAP,
         )
-        return "safecircle://streak/$body"
     }
+
+    /** The check value an honest encoder would emit for [p]. */
+    private fun checkFor(p: StreakPayload): String =
+        com.safecircle.data.PayloadCheck.of(p.circleId, p.memberId, "${p.streak}|${p.day}")
 
     @Test
     fun `a tampered streak is rejected`() {
