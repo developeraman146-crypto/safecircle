@@ -1,0 +1,171 @@
+# SafeCircle CI — build and test on every push and pull request.
+# No secrets, no signing, no network beyond the pinned Maven/Google dependencies.
+name: Android CI
+
+# Run on every branch push and every PR. A contribution branch should get the same
+# green/red signal as main before it is merged.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # GitHub's Ubuntu runner images ship the Android SDK. We avoid a third-party
+      # setup action on purpose: this workflow should break only if *our* code breaks,
+      # and every extra action is another moving part a reviewer has to trust.
+      - name: Locate Android SDK
+        run: |
+          set -euo pipefail
+          for candidate in "$ANDROID_HOME" "$ANDROID_SDK_ROOT" "$HOME/Android/Sdk" /usr/local/lib/android/sdk; do
+            if [ -n "${candidate:-}" ] && [ -d "$candidate" ]; then
+              echo "ANDROID_HOME=$candidate" >> "$GITHUB_ENV"
+              echo "ANDROID_SDK_ROOT=$candidate" >> "$GITHUB_ENV"
+              echo "Using SDK at $candidate"
+              exit 0
+            fi
+          done
+          echo "::error::No Android SDK found on this runner"
+          exit 1
+
+      - name: Install required SDK packages
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -n1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager not found in \$ANDROID_HOME"
+            exit 1
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          ./gradlew test --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-test.log
+
+      # If Gradle fails, the log lives on a host some people cannot reach (and some
+      # networks block). Republish the compiler errors as annotations so the failure is
+      # readable from the Checks tab.
+      - name: Summarise build errors
+        if: failure()
+        run: |
+          set -euo pipefail
+          # Failing unit tests leave XML behind; the console log is often not retrievable.
+          # Emit them as ::error:: so they show up in the Checks tab, not only the summary.
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            [ -e "$f" ] || continue
+            python3 - "$f" <<'PYEOF' || true
+          import sys, xml.etree.ElementTree as ET
+          for tc in ET.parse(sys.argv[1]).getroot().iter("testcase"):
+              for fail in list(tc.findall("failure")) + list(tc.findall("error")):
+                  msg = (fail.get("message") or "").replace("\n", " ")
+                  print(f"::error::{tc.get('classname')}.{tc.get('name')} :: {msg[:300]}")
+          PYEOF
+          done
+          if compgen -G "app/build/test-results/testDebugUnitTest/*.xml" > /dev/null; then
+            echo "### Failing tests" >> "$GITHUB_STEP_SUMMARY"
+            python3 - <<'PYEOF' >> "$GITHUB_STEP_SUMMARY" || true
+          import glob, xml.etree.ElementTree as ET
+          for f in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+              for tc in ET.parse(f).getroot().iter("testcase"):
+                  for fail in list(tc.findall("failure")) + list(tc.findall("error")):
+                      msg = (fail.get("message") or "").replace("\n", " ")[:400]
+                      print(f"- `{tc.get('classname')}.{tc.get('name')}` — {msg}")
+          PYEOF
+          fi
+          echo "### Build errors" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          # The interesting lines follow "What went wrong:"; take a window around it.
+          {
+            echo '```'
+            grep -n "What went wrong" /tmp/gradle-test.log | head -n1 | cut -d: -f1 | while read ln; do
+              start=$(( ln ))
+              end=$(( ln + 25 ))
+              sed -n "${start},${end}p" /tmp/gradle-test.log
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+
+          grep -E "What went wrong|Caused by|^e: file|Unresolved reference|Could not resolve|Could not find|Execution failed for task|> A failure occurred|compile.*Kotlin" /tmp/gradle-test.log \
+            | head -n 30 | while IFS= read -r line; do echo "::error::$line"; done || true
+          # Last resort: the tail of the log, where Gradle prints the actual cause.
+          tail -n 40 /tmp/gradle-test.log | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error::TAIL $line"
+          done || true
+
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Confirm no INTERNET permission
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n1)
+          echo "Checking $APK"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort | tail -n1)"
+          if "$AAPT" dump permissions "$APK" | grep -qi 'android.permission.INTERNET'; then
+            echo "::error::The APK requests INTERNET. This breaks the core privacy promise."
+            exit 1
+          fi
+          echo "No INTERNET permission. Good."
+
+      # Publish the checksum so a downloaded artifact can be verified without trusting
+      # the transfer. This is the same number a release note should carry.
+      - name: Record APK checksum
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n1)
+          SUM=$(sha256sum "$APK" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "$APK")
+          echo "### APK" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$(basename "$APK")\` — ${SIZE} bytes" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "sha256  $SUM" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK_SHA256=$SUM" >> "$GITHUB_ENV"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: safecircle-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/test/**
+          if-no-files-found: ignore

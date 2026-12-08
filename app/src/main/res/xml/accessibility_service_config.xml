@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Accessibility service config — this file IS the privacy boundary of the Reels/Shorts
+  blocker. Android enforces it; the in-code check in ShieldAccessibilityService is a second
+  guard, not the primary one.
+
+  packageNames     : the service receives events from these THREE apps only. Everything
+                     else on the phone is invisible to it, by the OS's own enforcement.
+  feedbackType     : generic window-state events only (no text, no gestures).
+  notificationTimeout: 120 ms is enough for a feed to open; low enough not to drain battery.
+  canRetrieveWindowContent: required to walk view *ids*. Text extraction is never performed
+                     (see ShieldAccessibilityService.collectViewIds — it reads only
+                     viewIdResourceName, never getText()).
+  flags            : report view ids (needed) and interactive windows (feed in a dialog).
+                     Deliberately NOT included: flagRequestFilterKeyEvents,
+                     flagRequestTouchExplorationMode, flagRetrieveInteractiveWindows on
+                     secure windows, or anything that could observe typing.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/shield_body"
+    android:notificationTimeout="120"
+    android:settingsActivity="com.safecircle.ui.ShieldConsentActivity"
+    android:summary="@string/shield_title"
+    android:packageNames="com.instagram.android,com.facebook.katana,com.facebook.lite,com.google.android.youtube" />

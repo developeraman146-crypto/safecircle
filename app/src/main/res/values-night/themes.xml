@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dark theme overrides.
+
+  Same structure as values/themes.xml, with the dark palette. The app is designed to be
+  used at 2am, so dark mode is not an afterthought: every surface token is re-pointed and
+  each contrast pair is checked in both modes.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.SafeCircle" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sc_primary_light</item>
+        <item name="colorOnPrimary">#08201D</item>
+        <item name="colorPrimaryContainer">#234743</item>
+        <item name="colorOnPrimaryContainer">@color/sc_primary_container</item>
+        <item name="colorSecondary">#9CCBAF</item>
+        <item name="colorSecondaryContainer">#2A4033</item>
+        <item name="android:colorBackground">@color/sc_dark_background</item>
+        <item name="colorSurface">@color/sc_dark_surface</item>
+        <item name="colorSurfaceVariant">@color/sc_dark_surface_variant</item>
+        <item name="colorOnSurface">@color/sc_dark_on_background</item>
+        <item name="colorOnSurfaceVariant">@color/sc_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/sc_dark_outline</item>
+        <item name="android:statusBarColor">@color/sc_dark_background</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:navigationBarColor">@color/sc_dark_background</item>
+        <item name="android:windowBackground">@color/sc_dark_background</item>
+        <item name="materialButtonStyle">@style/Widget.SafeCircle.Button</item>
+    </style>
+
+    <style name="Theme.SafeCircle.Urge" parent="Theme.SafeCircle">
+        <item name="android:colorBackground">@color/sc_urge_bg</item>
+        <item name="colorSurface">@color/sc_urge_card</item>
+        <item name="colorOnSurface">@color/sc_urge_text</item>
+        <item name="colorPrimary">@color/sc_urge_accent</item>
+        <item name="colorOnPrimary">#08201D</item>
+        <item name="android:statusBarColor">@color/sc_urge_bg</item>
+        <item name="android:windowBackground">@color/sc_urge_bg</item>
+    </style>
+
+    <style name="Widget.SafeCircle.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/sc_dark_surface</item>
+        <item name="contentPadding">20dp</item>
+    </style>
+</resources>

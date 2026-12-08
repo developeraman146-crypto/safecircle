@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Touch-target and spacing scale.
+  Rule of thumb for this app: nothing tappable is smaller than 56dp, and the urge button
+  is 88dp because it is pressed first at the worst moment.
+-->
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">16dp</dimen>
+    <dimen name="space_l">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="card_corner">20dp</dimen>
+
+    <dimen name="touch_min">56dp</dimen>
+    <dimen name="touch_big">88dp</dimen>
+    <dimen name="touch_huge">104dp</dimen>
+
+    <dimen name="icon_s">20dp</dimen>
+    <dimen name="icon_m">28dp</dimen>
+    <dimen name="icon_l">40dp</dimen>
+
+    <dimen name="streak_number">56sp</dimen>
+    <dimen name="pin_cell">48dp</dimen>
+    <dimen name="qr_size">260dp</dimen>
+</resources>

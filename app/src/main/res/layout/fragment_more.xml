@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  More. Everything that is not the daily loop lives here, in plain words.
+  "Privacy, in plain words" is expanded by default and never hidden behind a link.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Title"
+            android:text="@string/more_title" />
+
+        <!-- Language -->
+        <LinearLayout style="@style/ProtectCard">
+            <include
+                android:id="@+id/rowLanguage"
+                layout="@layout/layout_settings_row" />
+        </LinearLayout>
+
+        <!-- Coach + nudges -->
+        <LinearLayout style="@style/ProtectCard">
+            <include
+                android:id="@+id/rowCoach"
+                layout="@layout/layout_settings_row" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/colorOutline"
+                android:layout_marginVertical="@dimen/space_s" />
+
+            <include
+                android:id="@+id/rowNudges"
+                layout="@layout/layout_settings_row" />
+        </LinearLayout>
+
+        <!-- Plan and values -->
+        <LinearLayout style="@style/ProtectCard">
+            <TextView
+                style="@style/ProtectTitle"
+                android:layout_marginStart="0dp"
+                android:text="@string/more_plan" />
+
+            <TextView
+                android:id="@+id/tvPlanValue"
+                style="@style/ProtectBody" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditPlan"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/home_plan_edit" />
+
+            <TextView
+                style="@style/ProtectTitle"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="@dimen/space_l"
+                android:text="@string/more_values" />
+
+            <TextView
+                style="@style/ProtectCaption"
+                android:text="@string/more_values_hint" />
+
+            <EditText
+                android:id="@+id/etValues"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:minHeight="@dimen/touch_min"
+                android:background="@drawable/bg_pin_cell"
+                android:padding="16dp"
+                android:gravity="top|start"
+                android:minLines="2"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="300"
+                android:importantForAutofill="no" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveValues"
+                style="@style/Widget.SafeCircle.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/save" />
+        </LinearLayout>
+
+        <!-- Circle export/import -->
+        <LinearLayout style="@style/ProtectCard">
+            <include
+                android:id="@+id/rowExport"
+                layout="@layout/layout_settings_row" />
+
+            <include
+                android:id="@+id/rowImport"
+                layout="@layout/layout_settings_row" />
+        </LinearLayout>
+
+        <!-- Privacy -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_shield" />
+                <TextView style="@style/ProtectTitle" android:text="@string/more_privacy" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/more_privacy_body" />
+        </LinearLayout>
+
+        <!-- Lock -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_lock" />
+                <TextView style="@style/ProtectTitle" android:text="@string/more_pin_section" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/more_pin_note" />
+        </LinearLayout>
+
+        <!-- Erase -->
+        <LinearLayout style="@style/ProtectCard">
+            <include
+                android:id="@+id/rowErase"
+                layout="@layout/layout_settings_row" />
+        </LinearLayout>
+
+        <!-- About -->
+        <LinearLayout style="@style/ProtectCard" android:layout_marginBottom="@dimen/space_xl">
+            <TextView
+                style="@style/ProtectTitle"
+                android:layout_marginStart="0dp"
+                android:text="@string/more_about" />
+
+            <TextView
+                android:id="@+id/tvVersion"
+                style="@style/ProtectBody" />
+
+            <TextView
+                style="@style/ProtectCaption"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/more_license" />
+
+            <TextView
+                android:id="@+id/tvSource"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch_min"
+                android:layout_marginTop="@dimen/space_s"
+                android:gravity="center_vertical"
+                android:textSize="16sp"
+                android:textColor="@color/sc_primary"
+                android:text="@string/more_source" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

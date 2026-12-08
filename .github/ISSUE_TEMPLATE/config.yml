@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/developeraman146-crypto/safecircle/security/advisories/new
+    about: Please do not report security issues in public. Use private reporting.
+  - name: Privacy design document
+    url: https://github.com/developeraman146-crypto/safecircle/blob/main/docs/PRIVACY.md
+    about: Read exactly what the app stores and what leaves the phone.

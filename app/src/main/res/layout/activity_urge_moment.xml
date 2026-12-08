@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The urge moment. Three states in one screen, shown in sequence:
+    1. FEELING  — six big chips, no typing
+    2. COACH    — step-by-step walk-through of the user's own plan, plus "I did it"
+    3. AFTER    — one warm line, streak, and a close button
+
+  Everything is reachable with one hand. Nothing scrolls horizontally, because a shaky
+  thumb should not have to swipe.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sc_urge_bg">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/sc_urge_text"
+                android:text="@string/urge_title" />
+
+            <!-- ============ STATE 1: feeling ============ -->
+            <LinearLayout
+                android:id="@+id/stateFeeling"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textSize="17sp"
+                    android:textColor="@color/sc_urge_accent"
+                    android:text="@string/urge_subtitle" />
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:columnCount="2"
+                    android:rowCount="3"
+                    android:useDefaultMargins="false">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBored"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_bored" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLonely"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_lonely" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStressed"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_stressed" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTired"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_tired" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAngry"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_angry" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSad"
+                        style="@style/Widget.SafeCircle.Button.Feeling"
+                        android:text="@string/urge_sad" />
+                </GridLayout>
+            </LinearLayout>
+
+            <!-- ============ STATE 2: coach walk-through ============ -->
+            <LinearLayout
+                android:id="@+id/stateCoach"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textSize="17sp"
+                    android:textColor="@color/sc_urge_accent"
+                    android:text="@string/urge_feeling_chosen" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/sc_urge_accent"
+                    android:text="@string/urge_coach_title" />
+
+                <TextView
+                    android:id="@+id/tvCoachStep"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textSize="22sp"
+                    android:lineSpacingExtra="6dp"
+                    android:textColor="@color/sc_urge_text" />
+
+                <!-- Breathing ring: a calm pulse, 4 in / 6 out. -->
+                <TextView
+                    android:id="@+id/tvBreath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:textSize="20sp"
+                    android:textColor="@color/sc_urge_accent"
+                    android:text="@string/urge_breath_in" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStepNext"
+                    style="@style/Widget.SafeCircle.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/urge_next_step" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDidIt"
+                    style="@style/Widget.SafeCircle.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/touch_big"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:text="@string/urge_did_it" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCallBuddy"
+                    style="@style/Widget.SafeCircle.Button.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:text="@string/urge_call_buddy" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPassed"
+                    style="@style/Widget.SafeCircle.Button.Outlined"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/urge_passed"
+                    android:textColor="@color/sc_urge_text" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSlipped"
+                    style="@style/Widget.SafeCircle.Button.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/urge_slipped"
+                    android:textColor="@color/sc_urge_accent" />
+            </LinearLayout>
+
+            <!-- ============ STATE 3: after ============ -->
+            <LinearLayout
+                android:id="@+id/stateAfter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvAfter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:textSize="19sp"
+                    android:lineSpacingExtra="5dp"
+                    android:textColor="@color/sc_urge_text" />
+
+                <TextView
+                    android:id="@+id/tvAfterStreak"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:gravity="center"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/sc_urge_accent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCloseAfter"
+                    style="@style/Widget.SafeCircle.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:layout_marginBottom="@dimen/space_xl"
+                    android:text="@string/urge_close" />
+            </LinearLayout>
+
+            <!-- Optional private note: never required, and never shown to a buddy. -->
+            <LinearLayout
+                android:id="@+id/noteBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/sc_urge_accent"
+                    android:text="@string/urge_note_optional" />
+
+                <EditText
+                    android:id="@+id/etNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:minHeight="@dimen/touch_min"
+                    android:background="@drawable/bg_pin_cell"
+                    android:padding="16dp"
+                    android:hint="@string/urge_note_hint"
+                    android:textColorHint="@color/sc_dark_on_surface_variant"
+                    android:textColor="@color/sc_urge_text"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:importantForAutofill="no" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

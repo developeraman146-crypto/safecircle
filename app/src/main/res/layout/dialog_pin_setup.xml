@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The buddy PIN dialog, used during repair/re-pair flows. The copy makes the handover
+  explicit: the buddy types it, not the user.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_l">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Section"
+            android:text="@string/onb_pin_title" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Body"
+            android:text="@string/onb_pin_body" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Caption"
+            android:textColor="@color/sc_amber"
+            android:text="@string/onb_pin_warning" />
+
+        <EditText
+            android:id="@+id/etPin"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_m"
+            android:background="@drawable/bg_pin_cell"
+            android:paddingHorizontal="16dp"
+            android:hint="@string/onb_pin_label"
+            android:inputType="numberPassword"
+            android:maxLength="8"
+            android:importantForAutofill="no" />
+
+        <EditText
+            android:id="@+id/etPinConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_min"
+            android:layout_marginTop="@dimen/space_s"
+            android:background="@drawable/bg_pin_cell"
+            android:paddingHorizontal="16dp"
+            android:hint="@string/onb_pin_confirm"
+            android:inputType="numberPassword"
+            android:maxLength="8"
+            android:importantForAutofill="no" />
+    </LinearLayout>
+</ScrollView>

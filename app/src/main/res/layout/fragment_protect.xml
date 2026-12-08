@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Protection. Every card states what it does in one plain sentence, shows its own current
+  state honestly, and only ever offers an action it can actually complete.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SafeCircle.Title"
+            android:text="@string/protect_title" />
+
+        <!-- ===== DNS ===== -->
+        <LinearLayout style="@style/ProtectCard">
+
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_dns" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_dns_title" />
+            </LinearLayout>
+
+            <TextView style="@style/ProtectBody" android:text="@string/protect_dns_desc" />
+
+            <TextView
+                android:id="@+id/tvDnsState"
+                style="@style/ProtectState"
+                android:text="@string/protect_dns_current" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDnsApply"
+                style="@style/Widget.SafeCircle.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/protect_dns_apply" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDnsManual"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:visibility="gone"
+                android:text="@string/protect_dns_open_settings" />
+
+            <TextView
+                android:id="@+id/tvDnsManualHint"
+                style="@style/ProtectCaption"
+                android:layout_marginTop="@dimen/space_s"
+                android:visibility="gone"
+                android:text="@string/protect_dns_manual" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDnsChange"
+                style="@style/Widget.SafeCircle.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/protect_dns_change" />
+        </LinearLayout>
+
+        <!-- ===== SafeSearch / Restricted Mode ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_globe" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_safesearch_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_safesearch_body" />
+        </LinearLayout>
+
+        <!-- ===== Blocked apps ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_apps" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_apps_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_apps_desc" />
+
+            <LinearLayout
+                android:id="@+id/listApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvAppsNone"
+                style="@style/ProtectCaption"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/protect_apps_none" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddApp"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/protect_apps_add" />
+        </LinearLayout>
+
+        <!-- ===== Blocked domains ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_globe" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_domains_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_domains_desc" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/etDomain"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/touch_min"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_cell"
+                    android:paddingHorizontal="16dp"
+                    android:hint="@string/protect_domains_hint"
+                    android:inputType="textUri"
+                    android:importantForAutofill="no" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddDomain"
+                    style="@style/Widget.SafeCircle.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/touch_min"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:text="@string/protect_domains_add" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/listDomains"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvDomainsNone"
+                style="@style/ProtectCaption"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/protect_domains_none" />
+        </LinearLayout>
+
+        <!-- ===== Reels pause ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_clock" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_reels_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_reels_desc" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchReels"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/touch_min"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/protect_reels_title" />
+        </LinearLayout>
+
+        <!-- ===== VPN / Tor / proxy ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_vpn" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_bypass_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_bypass_desc" />
+
+            <TextView
+                android:id="@+id/tvBypass"
+                style="@style/ProtectState"
+                android:text="@string/protect_bypass_ok" />
+        </LinearLayout>
+
+        <!-- ===== Guardian ===== -->
+        <LinearLayout style="@style/ProtectCard">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_shield" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_guardian_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_guardian_desc" />
+
+            <TextView
+                android:id="@+id/tvGuardian"
+                style="@style/ProtectState"
+                android:text="@string/protect_guardian_off" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGuardian"
+                style="@style/Widget.SafeCircle.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/protect_guardian_start" />
+        </LinearLayout>
+
+        <!-- ===== Router guide ===== -->
+        <LinearLayout style="@style/ProtectCard" android:layout_marginBottom="@dimen/space_xl">
+            <LinearLayout style="@style/ProtectHeader">
+                <ImageView style="@style/ProtectIcon" android:src="@drawable/ic_router" />
+                <TextView style="@style/ProtectTitle" android:text="@string/protect_router_title" />
+            </LinearLayout>
+            <TextView style="@style/ProtectBody" android:text="@string/protect_router_desc" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRouterGuide"
+                style="@style/Widget.SafeCircle.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/protect_router_open" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
