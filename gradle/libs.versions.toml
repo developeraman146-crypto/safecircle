@@ -1,6 +1,6 @@
 [versions]
 # --- Toolchain (every version pinned; never use dynamic versions in this project) ---
-agp = "8.7.3"
+agp = "9.5.3"
 kotlin = "2.0.21"
 coroutines = "1.8.1"
 androidxCore = "1.13.1"
