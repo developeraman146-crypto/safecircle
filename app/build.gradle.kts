@@ -49,6 +49,9 @@ android {
 
     buildFeatures {
         viewBinding = true
+        // The More tab shows the version number. AGP 8 stopped generating BuildConfig by
+        // default; we opt in rather than hard-code the version in two places.
+        buildConfig = true
     }
 
     // Reproducible-build friendly: no build-time generated version strings, fixed locale of

@@ -93,9 +93,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        const val ITEM_HOME = R.id.navHome
-        const val ITEM_PROTECT = R.id.navProtect
-        const val ITEM_BUDDY = R.id.navBuddy
-        const val ITEM_MORE = R.id.navMore
+        // NOT `const`: R.id values are generated integers, not compile-time constants,
+        // and `const val` would fail to compile. (@JvmField keeps them cheap.)
+        @JvmField val ITEM_HOME = R.id.navHome
+        @JvmField val ITEM_PROTECT = R.id.navProtect
+        @JvmField val ITEM_BUDDY = R.id.navBuddy
+        @JvmField val ITEM_MORE = R.id.navMore
     }
 }
