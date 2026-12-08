@@ -80,6 +80,18 @@ jobs:
         if: failure()
         run: |
           set -euo pipefail
+          # Failing unit tests leave XML behind; the console log is often not retrievable.
+          if compgen -G "app/build/test-results/testDebugUnitTest/*.xml" > /dev/null; then
+            echo "### Failing tests" >> "$GITHUB_STEP_SUMMARY"
+            python3 - <<'PYEOF' >> "$GITHUB_STEP_SUMMARY" || true
+          import glob, xml.etree.ElementTree as ET
+          for f in sorted(glob.glob("app/build/test-results/testDebugUnitTest/*.xml")):
+              for tc in ET.parse(f).getroot().iter("testcase"):
+                  for fail in list(tc.findall("failure")) + list(tc.findall("error")):
+                      msg = (fail.get("message") or "").replace("\n", " ")[:400]
+                      print(f"- `{tc.get('classname')}.{tc.get('name')}` — {msg}")
+          PYEOF
+          fi
           echo "### Build errors" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           # The interesting lines follow "What went wrong:"; take a window around it.
